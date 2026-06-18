@@ -1,0 +1,185 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 920" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="sec1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="sec2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="sec3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="sec4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="920" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">未来 1 年数据库容量规划</text>
+  <line x1="320" y1="50" x2="640" y2="50" stroke="url(#hdr)" stroke-width="2"/>
+
+  <!-- ==================== 一、当前基线数据 ==================== -->
+  <rect x="30" y="65" width="900" height="30" rx="6" fill="url(#sec1)" filter="url(#sh)"/>
+  <text x="480" y="85" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">一、当前基线数据（2026-06）</text>
+
+  <!-- Baseline table -->
+  <rect x="30" y="100" width="900" height="30" rx="4" fill="#1e3a5f"/>
+  <text x="160" y="120" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">指标</text>
+  <text x="440" y="120" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">当前值</text>
+  <text x="760" y="120" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">采集时间</text>
+
+  <g font-size="12" fill="#e2e8f0">
+    <rect x="30" y="132" width="900" height="26" rx="3" fill="#172554"/>
+    <text x="160" y="149" text-anchor="middle">数据量</text>
+    <text x="440" y="149" text-anchor="middle">5000 万行</text>
+    <text x="760" y="149" text-anchor="middle">2026-06</text>
+
+    <rect x="30" y="160" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="177" text-anchor="middle">数据库大小</text>
+    <text x="440" y="177" text-anchor="middle">80 GB</text>
+    <text x="760" y="177" text-anchor="middle">2026-06</text>
+
+    <rect x="30" y="188" width="900" height="26" rx="3" fill="#172554"/>
+    <text x="160" y="205" text-anchor="middle">日均增量</text>
+    <text x="440" y="205" text-anchor="middle">50 万行</text>
+    <text x="760" y="205" text-anchor="middle">近 30 天均值</text>
+
+    <rect x="30" y="216" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="233" text-anchor="middle">日均 SQL</text>
+    <text x="440" y="233" text-anchor="middle">200 万次</text>
+    <text x="760" y="233" text-anchor="middle">近 30 天均值</text>
+
+    <rect x="30" y="244" width="900" height="26" rx="3" fill="#172554"/>
+    <text x="160" y="261" text-anchor="middle">QPS 峰值</text>
+    <text x="440" y="261" text-anchor="middle">500/s</text>
+    <text x="760" y="261" text-anchor="middle">大促期间</text>
+
+    <rect x="30" y="272" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="289" text-anchor="middle">磁盘使用率</text>
+    <text x="440" y="289" text-anchor="middle">40% (200GB/500GB)</text>
+    <text x="760" y="289" text-anchor="middle">2026-06</text>
+
+    <rect x="30" y="300" width="900" height="26" rx="3" fill="#172554"/>
+    <text x="160" y="317" text-anchor="middle">内存使用率</text>
+    <text x="440" y="317" text-anchor="middle">60% (38G/64G)</text>
+    <text x="760" y="317" text-anchor="middle">2026-06</text>
+
+    <rect x="30" y="328" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="345" text-anchor="middle">CPU 使用率</text>
+    <text x="440" y="345" text-anchor="middle">35% (峰值 70%)</text>
+    <text x="760" y="345" text-anchor="middle">2026-06</text>
+  </g>
+
+  <!-- ==================== 二、增长预测 ==================== -->
+  <rect x="30" y="395" width="900" height="30" rx="6" fill="url(#sec2)" filter="url(#sh)"/>
+  <text x="480" y="415" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">二、增长预测（假设：业务年增长 100%）</text>
+
+  <!-- Growth table -->
+  <rect x="30" y="430" width="900" height="30" rx="4" fill="#1a3a2e"/>
+  <text x="160" y="450" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">指标</text>
+  <text x="440" y="450" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">6 个月后</text>
+  <text x="760" y="450" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">12 个月后</text>
+
+  <g font-size="12" fill="#e2e8f0">
+    <rect x="30" y="462" width="900" height="26" rx="3" fill="#14532d"/>
+    <text x="160" y="479" text-anchor="middle">数据量</text>
+    <text x="440" y="479" text-anchor="middle" fill="#fbbf24">1.4 亿行</text>
+    <text x="760" y="479" text-anchor="middle" fill="#ef4444">2.3 亿行</text>
+
+    <rect x="30" y="490" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="507" text-anchor="middle">数据库大小</text>
+    <text x="440" y="507" text-anchor="middle" fill="#fbbf24">224 GB</text>
+    <text x="760" y="507" text-anchor="middle" fill="#ef4444">368 GB</text>
+
+    <rect x="30" y="518" width="900" height="26" rx="3" fill="#14532d"/>
+    <text x="160" y="535" text-anchor="middle">日均增量</text>
+    <text x="440" y="535" text-anchor="middle" fill="#fbbf24">100 万行</text>
+    <text x="760" y="535" text-anchor="middle" fill="#ef4444">200 万行</text>
+
+    <rect x="30" y="546" width="900" height="26" rx="3" fill="#1e293b"/>
+    <text x="160" y="563" text-anchor="middle">QPS 峰值</text>
+    <text x="440" y="563" text-anchor="middle" fill="#fbbf24">1000/s</text>
+    <text x="760" y="563" text-anchor="middle" fill="#ef4444">2000/s</text>
+  </g>
+
+  <!-- ==================== 三、资源规划 ==================== -->
+  <rect x="30" y="600" width="900" height="30" rx="6" fill="url(#sec3)" filter="url(#sh)"/>
+  <text x="480" y="620" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">三、资源规划</text>
+
+  <!-- Resource cards -->
+  <!-- Disk -->
+  <rect x="30" y="637" width="290" height="80" rx="6" fill="#3a2e1a" filter="url(#sh)"/>
+  <rect x="30" y="637" width="290" height="4" rx="2" fill="url(#sec3)"/>
+  <text x="175" y="660" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="700">磁盘规划</text>
+  <text x="175" y="678" text-anchor="middle" fill="#94a3b8" font-size="11">当前 500GB → 12月后 ~720GB</text>
+  <text x="175" y="694" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="600">建议：升级到 1TB SSD</text>
+  <text x="175" y="710" text-anchor="middle" fill="#64748b" font-size="10">数据量超 500GB 启动分库分表评估</text>
+
+  <!-- Memory -->
+  <rect x="335" y="637" width="290" height="80" rx="6" fill="#1e3a5f" filter="url(#sh)"/>
+  <rect x="335" y="637" width="290" height="4" rx="2" fill="url(#sec1)"/>
+  <text x="480" y="660" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="700">内存规划</text>
+  <text x="480" y="678" text-anchor="middle" fill="#94a3b8" font-size="11">当前 64GB → 12月后需 128GB</text>
+  <text x="480" y="694" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="600">建议：提前升级到 128GB</text>
+  <text x="480" y="710" text-anchor="middle" fill="#64748b" font-size="10">shared_buffers 需从 16GB → 32GB</text>
+
+  <!-- CPU -->
+  <rect x="640" y="637" width="290" height="80" rx="6" fill="#3a1a1a" filter="url(#sh)"/>
+  <rect x="640" y="637" width="290" height="4" rx="2" fill="url(#sec4)"/>
+  <text x="785" y="660" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="700">CPU 规划</text>
+  <text x="785" y="678" text-anchor="middle" fill="#94a3b8" font-size="11">当前 16C 峰值 70% → QPS 翻倍将超 100%</text>
+  <text x="785" y="694" text-anchor="middle" fill="#f87171" font-size="11" font-weight="600">建议：升级到 32C 或读写分离</text>
+  <text x="785" y="710" text-anchor="middle" fill="#64748b" font-size="10">从库分担 60% 读请求</text>
+
+  <!-- ==================== 四、关键时间节点 ==================== -->
+  <rect x="30" y="740" width="900" height="30" rx="6" fill="url(#sec4)" filter="url(#sh)"/>
+  <text x="480" y="760" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">四、关键时间节点</text>
+
+  <!-- Timeline -->
+  <line x1="80" y1="800" x2="880" y2="800" stroke="#475569" stroke-width="2"/>
+
+  <!-- T+3 -->
+  <circle cx="180" cy="800" r="8" fill="#3b82f6" stroke="#1e293b" stroke-width="2"/>
+  <text x="180" y="790" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="700">T+3月</text>
+  <text x="180" y="820" text-anchor="middle" fill="#94a3b8" font-size="10">数据量达 1 亿</text>
+  <text x="180" y="834" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="600">启动分库分表评估</text>
+
+  <!-- T+6 -->
+  <circle cx="380" cy="800" r="8" fill="#10b981" stroke="#1e293b" stroke-width="2"/>
+  <text x="380" y="790" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="700">T+6月</text>
+  <text x="380" y="820" text-anchor="middle" fill="#94a3b8" font-size="10">数据量达 1.4 亿</text>
+  <text x="380" y="834" text-anchor="middle" fill="#34d399" font-size="10" font-weight="600">内存升级到 128GB</text>
+
+  <!-- T+9 -->
+  <circle cx="580" cy="800" r="8" fill="#f59e0b" stroke="#1e293b" stroke-width="2"/>
+  <text x="580" y="790" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="700">T+9月</text>
+  <text x="580" y="820" text-anchor="middle" fill="#94a3b8" font-size="10">QPS 达 1500/s</text>
+  <text x="580" y="834" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="600">部署读写分离，从库分担 60%</text>
+
+  <!-- T+12 -->
+  <circle cx="780" cy="800" r="8" fill="#ef4444" stroke="#1e293b" stroke-width="2"/>
+  <text x="780" y="790" text-anchor="middle" fill="#fca5a5" font-size="12" font-weight="700">T+12月</text>
+  <text x="780" y="820" text-anchor="middle" fill="#94a3b8" font-size="10">数据量达 2.3 亿</text>
+  <text x="780" y="834" text-anchor="middle" fill="#f87171" font-size="10" font-weight="600">完成分库分表，支撑 2 亿+</text>
+
+  <!-- Footer -->
+  <text x="480" y="870" text-anchor="middle" fill="#475569" font-size="10">PostgreSQL 容量规划 · 年增长 100% · 磁盘/内存/CPU 三维规划</text>
+</svg>

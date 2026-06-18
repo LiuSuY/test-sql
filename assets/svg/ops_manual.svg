@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 960" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="daily" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="weekly" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="monthly" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="960" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">数据库日常运维手册</text>
+  <line x1="320" y1="50" x2="640" y2="50" stroke="url(#hdr)" stroke-width="2"/>
+
+  <!-- ==================== 每日巡检 ==================== -->
+  <rect x="30" y="65" width="900" height="32" rx="6" fill="url(#daily)" filter="url(#sh)"/>
+  <text x="480" y="86" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">一、每日巡检（工作日早上 9:00 执行）</text>
+
+  <!-- Daily items -->
+  <g font-size="12.5">
+    <!-- Item 1 -->
+    <rect x="40" y="105" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="58" cy="124" r="10" fill="#3b82f6"/>
+    <text x="58" y="128" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">1</text>
+    <text x="78" y="120" fill="#93c5fd" font-weight="600">检查数据库是否正常运行</text>
+    <text x="78" y="135" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_is_in_recovery()</text>
+
+    <!-- Item 2 -->
+    <rect x="485" y="105" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="503" cy="124" r="10" fill="#3b82f6"/>
+    <text x="503" y="128" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2</text>
+    <text x="523" y="120" fill="#93c5fd" font-weight="600">检查连接数</text>
+    <text x="523" y="135" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_stat_activity GROUP BY state</text>
+
+    <!-- Item 3 -->
+    <rect x="40" y="150" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="58" cy="169" r="10" fill="#3b82f6"/>
+    <text x="58" y="173" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3</text>
+    <text x="78" y="165" fill="#93c5fd" font-weight="600">检查慢查询（前日 TOP10）</text>
+    <text x="78" y="180" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_stat_statements ORDER BY mean_exec_time</text>
+
+    <!-- Item 4 -->
+    <rect x="485" y="150" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="503" cy="169" r="10" fill="#3b82f6"/>
+    <text x="503" y="173" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">4</text>
+    <text x="523" y="165" fill="#93c5fd" font-weight="600">检查锁等待</text>
+    <text x="523" y="180" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_stat_activity WHERE wait_event IS NOT NULL</text>
+
+    <!-- Item 5 -->
+    <rect x="40" y="195" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="58" cy="214" r="10" fill="#3b82f6"/>
+    <text x="58" y="218" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">5</text>
+    <text x="78" y="210" fill="#93c5fd" font-weight="600">检查复制延迟（从库执行）</text>
+    <text x="78" y="225" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_last_xact_replay_timestamp()</text>
+
+    <!-- Item 6 -->
+    <rect x="485" y="195" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="503" cy="214" r="10" fill="#3b82f6"/>
+    <text x="503" y="218" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">6</text>
+    <text x="523" y="210" fill="#93c5fd" font-weight="600">检查磁盘空间</text>
+    <text x="523" y="225" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_database_size() + df -h</text>
+
+    <!-- Item 7 -->
+    <rect x="40" y="240" width="435" height="38" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <circle cx="58" cy="259" r="10" fill="#3b82f6"/>
+    <text x="58" y="263" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">7</text>
+    <text x="78" y="255" fill="#93c5fd" font-weight="600">检查备份是否成功</text>
+    <text x="78" y="270" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">ls -la /backup/ecommerce/ | tail -5</text>
+  </g>
+
+  <!-- ==================== 每周巡检 ==================== -->
+  <rect x="30" y="320" width="900" height="32" rx="6" fill="url(#weekly)" filter="url(#sh)"/>
+  <text x="480" y="341" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">二、每周巡检（周日上午执行）</text>
+
+  <g font-size="12.5">
+    <!-- W1 -->
+    <rect x="40" y="360" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="58" cy="379" r="10" fill="#10b981"/>
+    <text x="58" y="383" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">1</text>
+    <text x="78" y="375" fill="#6ee7b7" font-weight="600">检查表膨胀率</text>
+    <text x="78" y="390" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">n_dead_tup / n_live_tup AS bloat_pct</text>
+
+    <!-- W2 -->
+    <rect x="485" y="360" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="503" cy="379" r="10" fill="#10b981"/>
+    <text x="503" y="383" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2</text>
+    <text x="523" y="375" fill="#6ee7b7" font-weight="600">检查失效索引</text>
+    <text x="523" y="390" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_stat_user_indexes WHERE idx_scan = 0</text>
+
+    <!-- W3 -->
+    <rect x="40" y="405" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="58" cy="424" r="10" fill="#10b981"/>
+    <text x="58" y="428" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3</text>
+    <text x="78" y="420" fill="#6ee7b7" font-weight="600">检查未使用的表</text>
+    <text x="78" y="435" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">last_autovacuum NULLS FIRST</text>
+
+    <!-- W4 -->
+    <rect x="485" y="405" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="503" cy="424" r="10" fill="#10b981"/>
+    <text x="503" y="428" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">4</text>
+    <text x="523" y="420" fill="#6ee7b7" font-weight="600">手动 VACUUM 膨胀严重的表</text>
+    <text x="523" y="435" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">VACUUM ANALYZE orders; order_items;</text>
+
+    <!-- W5 -->
+    <rect x="40" y="450" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="58" cy="469" r="10" fill="#10b981"/>
+    <text x="58" y="473" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">5</text>
+    <text x="78" y="465" fill="#6ee7b7" font-weight="600">检查 WAL 归档状态</text>
+    <text x="78" y="480" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">SELECT * FROM pg_stat_archiver;</text>
+
+    <!-- W6 -->
+    <rect x="485" y="450" width="435" height="38" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <circle cx="503" cy="469" r="10" fill="#10b981"/>
+    <text x="503" y="473" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">6</text>
+    <text x="523" y="465" fill="#6ee7b7" font-weight="600">审查权限变更</text>
+    <text x="523" y="480" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">SELECT * FROM pg_roles WHERE rolname LIKE '%user%'</text>
+  </g>
+
+  <!-- ==================== 每月巡检 ==================== -->
+  <rect x="30" y="535" width="900" height="32" rx="6" fill="url(#monthly)" filter="url(#sh)"/>
+  <text x="480" y="556" text-anchor="middle" fill="#fff" font-size="15" font-weight="700">三、每月巡检（每月1号执行）</text>
+
+  <g font-size="12.5">
+    <!-- M1 -->
+    <rect x="40" y="575" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="58" cy="594" r="10" fill="#f59e0b"/>
+    <text x="58" y="598" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">1</text>
+    <text x="78" y="590" fill="#fcd34d" font-weight="600">全量备份验证</text>
+    <text x="78" y="605" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_restore → 测试库，验证数据完整性</text>
+
+    <!-- M2 -->
+    <rect x="485" y="575" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="503" cy="594" r="10" fill="#f59e0b"/>
+    <text x="503" y="598" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">2</text>
+    <text x="523" y="590" fill="#fcd34d" font-weight="600">索引健康度分析</text>
+    <text x="523" y="605" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_stat_user_indexes ORDER BY size DESC</text>
+
+    <!-- M3 -->
+    <rect x="40" y="620" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="58" cy="639" r="10" fill="#f59e0b"/>
+    <text x="58" y="643" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">3</text>
+    <text x="78" y="635" fill="#fcd34d" font-weight="600">表统计信息更新</text>
+    <text x="78" y="650" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">ANALYZE VERBOSE;</text>
+
+    <!-- M4 -->
+    <rect x="485" y="620" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="503" cy="639" r="10" fill="#f59e0b"/>
+    <text x="503" y="643" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">4</text>
+    <text x="523" y="635" fill="#fcd34d" font-weight="600">容量趋势分析</text>
+    <text x="523" y="650" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_database_size() 对比上月，计算增长率</text>
+
+    <!-- M5 -->
+    <rect x="40" y="665" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="58" cy="684" r="10" fill="#f59e0b"/>
+    <text x="58" y="688" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">5</text>
+    <text x="78" y="680" fill="#fcd34d" font-weight="600">安全审计</text>
+    <text x="78" y="695" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">检查异常登录 pg_stat_activity</text>
+
+    <!-- M6 -->
+    <rect x="485" y="665" width="435" height="38" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <circle cx="503" cy="684" r="10" fill="#f59e0b"/>
+    <text x="503" y="688" text-anchor="middle" fill="#fff" font-size="10" font-weight="700">6</text>
+    <text x="523" y="680" fill="#fcd34d" font-weight="600">参数配置审查</text>
+    <text x="523" y="695" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">pg_settings WHERE source != 'default'</text>
+  </g>
+
+  <!-- Legend -->
+  <g transform="translate(40, 765)">
+    <rect width="880" height="120" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+    <text x="440" y="25" text-anchor="middle" fill="#94a3b8" font-size="13" font-weight="600">巡检周期概览</text>
+
+    <!-- Daily -->
+    <rect x="30" y="42" width="250" height="60" rx="6" fill="#1e3a5f"/>
+    <rect x="30" y="42" width="250" height="4" rx="2" fill="url(#daily)"/>
+    <text x="155" y="65" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="600">每日巡检</text>
+    <text x="155" y="82" text-anchor="middle" fill="#64748b" font-size="11">7 项 · 工作日 9:00</text>
+    <text x="155" y="96" text-anchor="middle" fill="#475569" font-size="10">存活/连接/慢查询/锁/复制/磁盘/备份</text>
+
+    <!-- Weekly -->
+    <rect x="315" y="42" width="250" height="60" rx="6" fill="#1a3a2e"/>
+    <rect x="315" y="42" width="250" height="4" rx="2" fill="url(#weekly)"/>
+    <text x="440" y="65" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="600">每周巡检</text>
+    <text x="440" y="82" text-anchor="middle" fill="#64748b" font-size="11">6 项 · 周日上午</text>
+    <text x="440" y="96" text-anchor="middle" fill="#475569" font-size="10">膨胀/索引/未用表/VACUUM/WAL/权限</text>
+
+    <!-- Monthly -->
+    <rect x="600" y="42" width="250" height="60" rx="6" fill="#3a2e1a"/>
+    <rect x="600" y="42" width="250" height="4" rx="2" fill="url(#monthly)"/>
+    <text x="725" y="65" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="600">每月巡检</text>
+    <text x="725" y="82" text-anchor="middle" fill="#64748b" font-size="11">6 项 · 每月1号</text>
+    <text x="725" y="96" text-anchor="middle" fill="#475569" font-size="10">备份验证/索引/统计/容量/安全/参数</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="480" y="930" text-anchor="middle" fill="#475569" font-size="10">PostgreSQL 运维手册 · 自动化巡检流程</text>
+</svg>

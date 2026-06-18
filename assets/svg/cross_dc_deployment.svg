@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 700" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="dcA" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e3a5f"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="dcB" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1a3a2e"/>
+      <stop offset="100%" stop-color="#14532d"/>
+    </linearGradient>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#22d3ee"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="700" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">跨机房部署策略</text>
+  <line x1="340" y1="50" x2="620" y2="50" stroke="url(#hdr)" stroke-width="2"/>
+
+  <!-- Table Header -->
+  <rect x="30" y="65" width="900" height="36" rx="6" fill="url(#hdr)" filter="url(#sh)"/>
+  <text x="110" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">组件</text>
+  <text x="310" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">机房 A</text>
+  <text x="530" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">机房 B</text>
+  <text x="780" y="88" text-anchor="middle" fill="#fff" font-size="13" font-weight="600">说明</text>
+
+  <!-- Data rows -->
+  <!-- Row 1: PG 主库 -->
+  <rect x="30" y="110" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="110" width="4" height="44" rx="2" fill="#3b82f6"/>
+  <text x="110" y="136" text-anchor="middle" fill="#93c5fd" font-size="13" font-weight="600">PG 主库</text>
+  <text x="310" y="136" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.10</text>
+  <text x="530" y="136" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.11</text>
+  <text x="780" y="136" text-anchor="middle" fill="#94a3b8" font-size="12">Patroni 自动切换</text>
+
+  <!-- Row 2: PG 从库 -->
+  <rect x="30" y="162" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="162" width="4" height="44" rx="2" fill="#06b6d4"/>
+  <text x="110" y="188" text-anchor="middle" fill="#67e8f9" font-size="13" font-weight="600">PG 从库</text>
+  <text x="310" y="188" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.12</text>
+  <text x="530" y="188" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.13</text>
+  <text x="780" y="188" text-anchor="middle" fill="#94a3b8" font-size="12">读负载分担</text>
+
+  <!-- Row 3: Patroni -->
+  <rect x="30" y="214" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="214" width="4" height="44" rx="2" fill="#8b5cf6"/>
+  <text x="110" y="240" text-anchor="middle" fill="#c4b5fd" font-size="13" font-weight="600">Patroni</text>
+  <text x="310" y="240" text-anchor="middle" fill="#e2e8f0" font-size="12">各节点内置</text>
+  <text x="530" y="240" text-anchor="middle" fill="#e2e8f0" font-size="12">各节点内置</text>
+  <text x="780" y="240" text-anchor="middle" fill="#94a3b8" font-size="12">集群管理</text>
+
+  <!-- Row 4: etcd 集群 -->
+  <rect x="30" y="266" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="266" width="4" height="44" rx="2" fill="#f59e0b"/>
+  <text x="110" y="292" text-anchor="middle" fill="#fcd34d" font-size="13" font-weight="600">etcd 集群</text>
+  <text x="310" y="292" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.100</text>
+  <text x="530" y="292" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.101-102</text>
+  <text x="780" y="292" text-anchor="middle" fill="#94a3b8" font-size="12">奇数节点，分布式一致性</text>
+
+  <!-- Row 5: HAProxy -->
+  <rect x="30" y="318" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="318" width="4" height="44" rx="2" fill="#10b981"/>
+  <text x="110" y="344" text-anchor="middle" fill="#6ee7b7" font-size="13" font-weight="600">HAProxy</text>
+  <text x="310" y="344" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.200</text>
+  <text x="530" y="344" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.201</text>
+  <text x="780" y="344" text-anchor="middle" fill="#94a3b8" font-size="12">Keepalived VIP 漂移</text>
+
+  <!-- Row 6: PgBouncer -->
+  <rect x="30" y="370" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="370" width="4" height="44" rx="2" fill="#ec4899"/>
+  <text x="110" y="396" text-anchor="middle" fill="#f9a8d4" font-size="13" font-weight="600">PgBouncer</text>
+  <text x="310" y="396" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.210</text>
+  <text x="530" y="396" text-anchor="middle" fill="#e2e8f0" font-size="12" font-family="'SF Mono','Fira Code',monospace">10.0.1.211</text>
+  <text x="780" y="396" text-anchor="middle" fill="#94a3b8" font-size="12">连接池</text>
+
+  <!-- Row 7: WAL 归档存储 -->
+  <rect x="30" y="422" width="900" height="44" rx="5" fill="#1e293b" filter="url(#sh)"/>
+  <rect x="30" y="422" width="4" height="44" rx="2" fill="#ef4444"/>
+  <text x="110" y="448" text-anchor="middle" fill="#fca5a5" font-size="13" font-weight="600">WAL 归档存储</text>
+  <text x="310" y="448" text-anchor="middle" fill="#e2e8f0" font-size="12">OSS/S3</text>
+  <text x="530" y="448" text-anchor="middle" fill="#e2e8f0" font-size="12">OSS/S3</text>
+  <text x="780" y="448" text-anchor="middle" fill="#94a3b8" font-size="12">跨区域复制</text>
+
+  <!-- Column separators -->
+  <g stroke="#334155" stroke-width="1" opacity="0.3">
+    <line x1="200" y1="110" x2="200" y2="466"/>
+    <line x1="420" y1="110" x2="420" y2="466"/>
+    <line x1="640" y1="110" x2="640" y2="466"/>
+  </g>
+
+  <!-- Availability section -->
+  <rect x="30" y="495" width="900" height="100" rx="8" fill="#0f172a" stroke="#334155" stroke-width="1"/>
+  <text x="480" y="520" text-anchor="middle" fill="#e2e8f0" font-size="15" font-weight="700">可用性计算</text>
+
+  <g font-size="12">
+    <!-- RTO items -->
+    <rect x="50" y="532" width="200" height="40" rx="5" fill="#1e3a5f"/>
+    <text x="150" y="550" text-anchor="middle" fill="#93c5fd" font-weight="600">主库故障</text>
+    <text x="150" y="566" text-anchor="middle" fill="#64748b">Patroni 自动切换 RTO ≈ 15-30s</text>
+
+    <rect x="270" y="532" width="200" height="40" rx="5" fill="#1a3a2e"/>
+    <text x="370" y="550" text-anchor="middle" fill="#6ee7b7" font-weight="600">从库故障</text>
+    <text x="370" y="566" text-anchor="middle" fill="#64748b">HAProxy 自动摘除，读请求无影响</text>
+
+    <rect x="490" y="532" width="200" height="40" rx="5" fill="#3a2e1a"/>
+    <text x="590" y="550" text-anchor="middle" fill="#fcd34d" font-weight="600">机房级故障</text>
+    <text x="590" y="566" text-anchor="middle" fill="#64748b">DNS/VIP 切换 RTO ≈ 1-3min</text>
+
+    <rect x="710" y="532" width="200" height="40" rx="5" fill="#3a1a3a"/>
+    <text x="810" y="550" text-anchor="middle" fill="#d8b4fe" font-weight="600">年度计划停机</text>
+    <text x="810" y="566" text-anchor="middle" fill="#64748b">每月1次滚动升级 &lt; 5min</text>
+  </g>
+
+  <!-- Availability formula -->
+  <text x="480" y="620" text-anchor="middle" fill="#22d3ee" font-size="13" font-weight="600" font-family="'SF Mono','Fira Code',monospace">
+    理论可用性 = (365×24×60 - 30s×2 - 5min×12) / (365×24×60) ≈ 99.998%
+  </text>
+
+  <!-- Footer -->
+  <text x="480" y="660" text-anchor="middle" fill="#475569" font-size="10">PostgreSQL 跨机房部署 · 双活架构 · Patroni + etcd + HAProxy + PgBouncer</text>
+</svg>

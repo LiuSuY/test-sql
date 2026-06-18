@@ -1078,20 +1078,7 @@ SELECT * FROM pg_policies WHERE tablename = 'users';
 
 **Q6 解答：数据库备份策略**
 
-```
-============================================================
-数据库备份策略设计
-============================================================
-
-| 备份类型 | 频率       | 方式              | 保留时长 | 存储位置        |
-|---------|-----------|-------------------|---------|----------------|
-| 全量备份 | 每天凌晨2点 | pg_dump -Fc      | 30 天   | 本地 + OSS/S3  |
-| 基础备份 | 每周日     | pg_basebackup    | 90 天   | 异地机房        |
-| WAL归档 | 实时       | archive_command  | 90 天   | 本地 + OSS/S3  |
-| 逻辑备份 | 每月1号    | pg_dump -Fp      | 365 天  | 冷存储          |
-
-自动化备份脚本示例：
-```
+![数据库备份策略设计](backup_strategy.svg)
 
 ```bash
 #!/bin/bash
@@ -1330,102 +1317,7 @@ log_temp_files = 0
 
 **Q10 解答：数据库日常运维手册**
 
-```
-============================================================
-数据库日常运维手册
-============================================================
-
-一、每日巡检（工作日早上 9:00 执行）
-------------------------------------------------------------
-
-1. 检查数据库是否正常运行
-   psql -c "SELECT pg_is_in_recovery();"
-
-2. 检查连接数
-   psql -c "SELECT count(*), state FROM pg_stat_activity GROUP BY state;"
-
-3. 检查慢查询（前日 TOP10）
-   psql -c "SELECT query, calls, mean_exec_time FROM pg_stat_statements
-            ORDER BY mean_exec_time DESC LIMIT 10;"
-
-4. 检查锁等待
-   psql -c "SELECT pid, wait_event_type, wait_event, query
-            FROM pg_stat_activity WHERE wait_event IS NOT NULL;"
-
-5. 检查复制延迟（从库执行）
-   psql -c "SELECT now() - pg_last_xact_replay_timestamp() AS replication_lag;"
-
-6. 检查磁盘空间
-   psql -c "SELECT pg_size_pretty(pg_database_size('ecommerce')) AS db_size;"
-   df -h /var/lib/postgresql/data
-
-7. 检查备份是否成功
-   ls -la /backup/ecommerce/ | tail -5
-
-二、每周巡检（周日上午执行）
-------------------------------------------------------------
-
-1. 检查表膨胀率
-   SELECT schemaname, tablename,
-          pg_size_pretty(pg_total_relation_size(schemaname||'.'||tablename)) AS size,
-          n_dead_tup, n_live_tup,
-          round(n_dead_tup::numeric / NULLIF(n_live_tup, 0) * 100, 2) AS bloat_pct
-   FROM pg_stat_user_tables
-   ORDER BY n_dead_tup DESC LIMIT 20;
-
-2. 检查失效索引
-   SELECT indexname, idx_scan, pg_size_pretty(pg_relation_size(indexrelid))
-   FROM pg_stat_user_indexes WHERE idx_scan = 0
-   AND indexname NOT LIKE '%_pkey';
-
-3. 检查未使用的表
-   SELECT relname, n_live_tup, last_vacuum, last_autovacuum, last_analyze
-   FROM pg_stat_user_tables WHERE n_live_tup > 0
-   ORDER BY last_autovacuum NULLS FIRST LIMIT 10;
-
-4. 手动 VACUUM 膨胀严重的表
-   VACUUM ANALYZE orders;
-   VACUUM ANALYZE order_items;
-
-5. 检查 WAL 归档状态
-   SELECT * FROM pg_stat_archiver;
-
-6. 审查权限变更
-   SELECT * FROM pg_roles WHERE rolname LIKE '%user%';
-
-三、每月巡检（每月1号执行）
-------------------------------------------------------------
-
-1. 全量备份验证（恢复到测试库，验证数据完整性）
-   pg_restore -d ecommerce_test /backup/latest.dump
-   psql -d ecommerce_test -c "SELECT count(*) FROM orders;"
-
-2. 索引健康度分析
-   SELECT indexname, idx_scan, idx_tup_read, idx_tup_fetch,
-          pg_size_pretty(pg_relation_size(indexrelid))
-   FROM pg_stat_user_indexes
-   ORDER BY pg_relation_size(indexrelid) DESC;
-
-3. 表统计信息更新
-   ANALYZE VERBOSE;
-
-4. 容量趋势分析
-   SELECT date_trunc('month', now()) AS month,
-          pg_size_pretty(pg_database_size('ecommerce')) AS current_size;
-   -- 对比上月数据，计算增长率
-
-5. 安全审计
-   -- 检查异常登录
-   SELECT usename, application_name, client_addr, state
-   FROM pg_stat_activity
-   WHERE usename NOT IN ('postgres', 'readonly_user', 'readwrite_user');
-
-6. 参数配置审查
-   SELECT name, setting, unit, source
-   FROM pg_settings
-   WHERE source != 'default' AND source != 'override'
-   ORDER BY name;
-```
+![数据库日常运维手册](ops_manual.svg)
 
 ---
 
@@ -1435,43 +1327,7 @@ log_temp_files = 0
 
 99.99% 可用性 = 全年停机不超过 52.6 分钟，需要消除所有单点故障，实现自动故障切换。
 
-```
-============================================================
-99.99% 可用性数据库架构图
-============================================================
-
-                        ┌─────────────┐
-                        │  DNS / VIP  │  ← 域名切换或 VIP 漂移
-                        └──────┬──────┘
-                               │
-                    ┌──────────┴──────────┐
-                    │                     │
-              ┌─────┴─────┐         ┌─────┴─────┐
-              │ HAProxy   │         │ HAProxy   │  ← 负载均衡（双节点）
-              │ (主)      │         │ (备)      │
-              └─────┬─────┘         └─────┬─────┘
-                    │                     │
-         ┌──────────┴─────────────────────┴──────────┐
-         │                                            │
-   ┌─────┴─────┐                              ┌─────┴─────┐
-   │ PgBouncer │                              │ PgBouncer │  ← 连接池（2节点）
-   │ (写端口)   │                              │ (读端口)   │
-   └─────┬─────┘                              └─────┬─────┘
-         │                                            │
-    ┌────┴────┐                              ┌───────┴───────┐
-    │         │                              │               │
-┌───┴───┐ ┌───┴───┐                   ┌─────┴────┐   ┌─────┴────┐
-│ PG主  │ │ PG主  │                   │ PG从1    │   │ PG从2    │
-│(机房A)│ │(机房B)│                   │(机房A)   │   │(机房B)   │
-│Patroni│ │Patroni│                   │Patroni   │   │Patroni   │
-└───┬───┘ └───┬───┘                   └──────────┘   └──────────┘
-    │         │                              ▲               ▲
-    │  同步复制 │                              │               │
-    └────┬────┘                              │               │
-         │                    ┌──────────────┘               │
-         │                    │ 异步复制                      │
-         └────────────────────┴──────────────────────────────┘
-```
+![99.99% 可用性数据库架构图](architecture_9999.svg)
 
 **各组件作用与配置要点：**
 
@@ -1572,32 +1428,7 @@ reserve_pool_timeout = 3     ; 等待预留连接的超时时间
 server_idle_timeout = 300    ; 空闲服务端连接超时
 ```
 
-```
-============================================================
-4. 跨机房部署策略
-============================================================
-
-组件          | 机房A          | 机房B          | 说明
--------------|---------------|---------------|------------------
-PG 主库       | 10.0.1.10     | 10.0.1.11     | Patroni 自动切换
-PG 从库       | 10.0.1.12     | 10.0.1.13     | 读负载分担
-Patroni       | 各节点内置      | 各节点内置      | 集群管理
-etcd 集群     | 10.0.1.100    | 10.0.1.101-102| 奇数节点，分布式一致性
-HAProxy       | 10.0.1.200    | 10.0.1.201    | Keepalived VIP 漂移
-PgBouncer     | 10.0.1.210    | 10.0.1.211    | 连接池
-WAL 归档存储   | OSS/S3        | OSS/S3        | 跨区域复制
-
-============================================================
-5. 可用性计算
-============================================================
-
-- 主库故障：Patroni 自动切换，RTO ≈ 15-30s
-- 从库故障：HAProxy 自动摘除，读请求无影响
-- 机房级故障：DNS/VIP 切换到备用机房，RTO ≈ 1-3min
-- 年度计划停机：每月1次滚动升级，每次 < 5min（主从切换）
-
-理论可用性 = (365×24×60 - 30s×2 - 5min×12) / (365×24×60) ≈ 99.998%
-```
+![跨机房部署策略与可用性计算](cross_dc_deployment.svg)
 
 ```sql
 -- ============================================================
@@ -1917,60 +1748,7 @@ groups:
 
 **Q5 解答：数据库容量规划**
 
-```
-============================================================
-未来 1 年数据库容量规划
-============================================================
-
-一、当前基线数据
-------------------------------------------------------------
-指标          | 当前值          | 采集时间
--------------|----------------|----------
-数据量        | 5000 万行       | 2026-06
-数据库大小    | 80 GB          | 2026-06
-日均增量      | 50 万行         | 近 30 天均值
-日均 SQL      | 200 万次        | 近 30 天均值
-QPS 峰值      | 500/s          | 大促期间
-磁盘使用率    | 40% (200GB/500GB)| 2026-06
-内存使用率    | 60% (38G/64G)  | 2026-06
-CPU 使用率    | 35% (峰值 70%) | 2026-06
-
-二、增长预测
-------------------------------------------------------------
-假设：业务年增长 100%（电商行业常见增速）
-
-指标          | 6 个月后        | 12 个月后
--------------|----------------|----------
-数据量        | 1.4 亿行        | 2.3 亿行
-数据库大小    | 224 GB         | 368 GB
-日均增量      | 100 万行        | 200 万行
-QPS 峰值      | 1000/s         | 2000/s
-
-三、资源规划
-------------------------------------------------------------
-
-1. 磁盘规划
-   - 当前：500GB，使用率 40%
-   - 12 个月后：数据 368GB + WAL 50GB + 索引 100GB + 预留 30% = ~720GB
-   - 建议：升级到 1TB SSD，或启动分库分表
-   - 分水岭：数据量超过 500GB 建议启动分库分表评估
-
-2. 内存规划
-   - 当前：64GB，shared_buffers=16GB
-   - 12 个月后：shared_buffers 需 32GB，总内存需 128GB
-   - 建议：提前升级到 128GB 内存
-
-3. CPU 规划
-   - 当前：16C，峰值 70%
-   - 12 个月后：QPS 翻倍，CPU 峰值将超 100%
-   - 建议：升级到 32C，或读写分离分担读负载
-
-4. 关键时间节点
-   - T+3月：数据量达 1 亿，启动分库分表评估
-   - T+6月：内存升级到 128GB
-   - T+9月：部署读写分离，从库分担 60% 读请求
-   - T+12月：完成分库分表，支撑 2 亿+ 数据量
-```
+![未来 1 年数据库容量规划](capacity_planning.svg)
 
 ---
 
@@ -2128,50 +1906,7 @@ SELECT pg_size_pretty(pg_total_relation_size('orders')) AS size_after;
 
 **Q8 解答：数据库监控体系设计**
 
-```
-============================================================
-数据库监控体系：性能 + 可用性 + 容量 三大维度
-============================================================
-
-一、性能维度
-------------------------------------------------------------
-指标                    | 告警阈值          | 采集频率
-------------------------|------------------|----------
-QPS                     | > 80% 峰值容量    | 10s
-平均查询响应时间         | > 500ms          | 10s
-P99 查询响应时间         | > 3s             | 10s
-慢查询数量（>1s）       | > 10/min         | 1min
-缓存命中率              | < 99%            | 30s
-锁等待数量              | > 5              | 10s
-死锁次数                | > 0              | 1min
-事务回滚率              | > 1%             | 1min
-复制延迟                | > 5s             | 10s
-
-二、可用性维度
-------------------------------------------------------------
-指标                    | 告警阈值          | 采集频率
-------------------------|------------------|----------
-数据库存活              | pg_up == 0       | 10s
-主库角色                | 非 primary       | 10s
-连接数使用率            | > 80%            | 30s
-连接数使用率            | > 95% (P0)       | 10s
-WAL 归档失败            | failed_count > 0 | 1min
-备份状态                | 最近24h无备份     | 1h
-Patroni 集群健康        | 成员数 < 预期     | 10s
-PgBouncer 连接池使用率  | > 90%            | 30s
-
-三、容量维度
-------------------------------------------------------------
-指标                    | 告警阈值          | 采集频率
-------------------------|------------------|----------
-磁盘使用率              | > 80%            | 5min
-磁盘使用率              | > 90% (P1)       | 1min
-表空间使用率            | > 80%            | 5min
-数据增长率              | 偏离预测 > 50%   | 1d
-WAL 积压量              | > 10GB           | 5min
-最大表 TOP10            | 单表 > 100GB     | 1h
-连接数趋势              | 周环比增长 > 20% | 1d
-```
+![数据库监控体系：性能 + 可用性 + 容量](monitoring_system.svg)
 
 ```sql
 -- ============================================================
@@ -2206,145 +1941,7 @@ FROM pg_stat_replication;
 
 **Q9 解答：综合故障演练 — 数据库响应突然变慢**
 
-```
-============================================================
-综合故障演练：数据库响应突然变慢
-完整排查思路：现象 → 假设 → 验证 → 定位 → 解决 → 复盘
-============================================================
-
-一、故障现象
-------------------------------------------------------------
-- 应用报接口超时，P99 从 200ms 飙升到 5s
-- 数据库 CPU 从 30% 飙升到 95%
-- 连接数从 50 激增到 180（接近 max_connections=200）
-
-二、排查步骤
-------------------------------------------------------------
-
-Step 1：确认数据库层面是否有异常（1 分钟内）
-```
-
-```sql
--- 1.1 检查连接数和状态
-SELECT state, count(*), now() - xact_start AS max_duration
-FROM pg_stat_activity
-GROUP BY state
-ORDER BY count(*) DESC;
-
--- 1.2 检查是否有锁等待
-SELECT blocked.pid, blocked.query AS blocked_query,
-       blocking.pid, blocking.query AS blocking_query
-FROM pg_stat_activity blocked
-JOIN pg_locks blocked_locks ON blocked.pid = blocked_locks.pid
-JOIN pg_locks blocking_locks ON blocked_locks.locktype = blocking_locks.locktype
-    AND blocked_locks.database IS NOT DISTINCT FROM blocking_locks.database
-    AND blocked_locks.relation IS NOT DISTINCT FROM blocking_locks.relation
-    AND blocked_locks.pid != blocking_locks.pid
-JOIN pg_stat_activity blocking ON blocking_locks.pid = blocking.pid
-WHERE NOT blocked_locks.granted;
-
--- 1.3 检查当前执行的 SQL
-SELECT pid, query, now() - query_start AS duration, wait_event_type, wait_event
-FROM pg_stat_activity
-WHERE state = 'active'
-ORDER BY duration DESC;
-```
-
-```
-Step 2：定位根因（假设发现以下情况）
-------------------------------------------------------------
-
-发现1：大量连接处于 'active' 状态，执行同一条 SQL
-发现2：该 SQL 是：SELECT * FROM orders WHERE user_id = 1001 ORDER BY created_at DESC;
-发现3：该 SQL 执行计划显示 Seq Scan（全表扫描）
-发现4：pg_stat_user_tables 显示 orders 表 idx_scan=0
-
-Step 3：验证假设
-------------------------------------------------------------
-```
-
-```sql
--- 3.1 查看执行计划
-EXPLAIN ANALYZE
-SELECT * FROM orders WHERE user_id = 1001 ORDER BY created_at DESC;
-
--- 输出：Seq Scan on orders (cost=0.00..25000.00 rows=50 width=200)
--- 原因：idx_orders_user_id 索引失效或被误删
-
--- 3.2 检查索引是否存在
-SELECT indexname, indexdef FROM pg_indexes WHERE tablename = 'orders';
-
--- 发现：idx_orders_user_id 不存在！可能是某次 DDL 操作误删
-```
-
-```
-Step 4：紧急修复
-------------------------------------------------------------
-```
-
-```sql
--- 4.1 立即重建索引（CONCURRENTLY 不锁表）
-CREATE INDEX CONCURRENTLY idx_orders_user_id ON orders(user_id);
-
--- 4.2 优化排序，创建覆盖索引
-CREATE INDEX CONCURRENTLY idx_orders_uid_created
-    ON orders(user_id, created_at DESC)
-    INCLUDE (order_no, total_amount, order_status);
-
--- 4.3 验证执行计划
-EXPLAIN ANALYZE
-SELECT * FROM orders WHERE user_id = 1001 ORDER BY created_at DESC;
--- 预期：Index Scan using idx_orders_uid_created
-
--- 4.4 清理积压的查询连接
-SELECT pg_terminate_backend(pid)
-FROM pg_stat_activity
-WHERE query LIKE '%SELECT * FROM orders WHERE user_id%'
-  AND now() - query_start > interval '30 seconds'
-  AND pid != pg_backend_pid();
-```
-
-```
-Step 5：验证恢复
-------------------------------------------------------------
-- CPU 从 95% 降到 35%
-- 连接数从 180 降到 50
-- P99 从 5s 降到 200ms
-- 应用接口恢复正常
-
-三、复盘与优化
-------------------------------------------------------------
-
-1. 根因：索引被误删，导致全表扫描，大量查询积压
-
-2. 预防措施：
-   - 开启 DDL 审计日志
-     log_statement = 'ddl'
-   - 索引变更走变更流程，禁止直接操作生产库
-   - 部署索引监控：每小时检查关键索引是否存在
-```
-
-```sql
--- 索引监控脚本
-SELECT tablename, indexname
-FROM pg_indexes
-WHERE tablename IN ('orders', 'order_items', 'users', 'users_info')
-  AND indexname IN ('idx_orders_user_id', 'idx_orders_status',
-                     'idx_order_items_order', 'idx_order_items_product')
-ORDER BY tablename, indexname;
--- 如果结果行数 < 4，触发告警
-```
-
-```
-3. 应急流程优化：
-   - 建立索引故障 SOP：发现 → 确认 → CONCURRENTLY 重建 → 验证
-   - 配置自动告警：seq_scan 异常增长时自动通知
-   - 定期备份索引定义，便于快速恢复
-
-4. 知识沉淀：
-   - 记录到故障库：故障时间、现象、根因、修复步骤、预防措施
-   - 更新巡检手册：增加索引存在性检查项
-```
+![综合故障演练：数据库响应突然变慢](fault_drill.svg)
 
 ---
 

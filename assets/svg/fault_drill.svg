@@ -1,0 +1,216 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1120" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="s1" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="s2" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="s3" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="s4" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="s5" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#7c3aed"/>
+    </linearGradient>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arr" markerWidth="8" markerHeight="6" refX="8" refY="3" orient="auto">
+      <path d="M0,0 L8,3 L0,6" fill="#64748b"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="1120" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">综合故障演练：数据库响应突然变慢</text>
+  <text x="480" y="58" text-anchor="middle" fill="#64748b" font-size="13">完整排查思路：现象 → 假设 → 验证 → 定位 → 解决 → 复盘</text>
+  <line x1="280" y1="68" x2="680" y2="68" stroke="url(#hdr)" stroke-width="2"/>
+
+  <!-- ==================== Step 1: 故障现象 ==================== -->
+  <rect x="30" y="82" width="900" height="30" rx="6" fill="url(#s1)" filter="url(#sh)"/>
+  <text x="480" y="102" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">一、故障现象</text>
+
+  <g font-size="12">
+    <rect x="40" y="118" width="280" height="50" rx="5" fill="#3a1a1a" filter="url(#sh)"/>
+    <text x="180" y="138" text-anchor="middle" fill="#fca5a5" font-weight="600">接口超时</text>
+    <text x="180" y="156" text-anchor="middle" fill="#94a3b8">P99 从 200ms 飙升到 5s</text>
+
+    <rect x="340" y="118" width="280" height="50" rx="5" fill="#3a1a1a" filter="url(#sh)"/>
+    <text x="480" y="138" text-anchor="middle" fill="#fca5a5" font-weight="600">CPU 飙升</text>
+    <text x="480" y="156" text-anchor="middle" fill="#94a3b8">数据库 CPU 从 30% → 95%</text>
+
+    <rect x="640" y="118" width="280" height="50" rx="5" fill="#3a1a1a" filter="url(#sh)"/>
+    <text x="780" y="138" text-anchor="middle" fill="#fca5a5" font-weight="600">连接数激增</text>
+    <text x="780" y="156" text-anchor="middle" fill="#94a3b8">从 50 激增到 180（接近 max 200）</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="172" x2="480" y2="198" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 2: 确认异常 ==================== -->
+  <rect x="30" y="202" width="900" height="30" rx="6" fill="url(#s2)" filter="url(#sh)"/>
+  <text x="480" y="222" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Step 1：确认数据库层面是否有异常（1 分钟内）</text>
+
+  <g font-size="11.5">
+    <rect x="40" y="238" width="280" height="55" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <text x="180" y="258" text-anchor="middle" fill="#fcd34d" font-weight="600">1.1 检查连接数和状态</text>
+    <text x="180" y="274" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10">pg_stat_activity</text>
+    <text x="180" y="288" text-anchor="middle" fill="#64748b" font-family="'SF Mono','Fira Code',monospace" font-size="10">GROUP BY state</text>
+
+    <rect x="340" y="238" width="280" height="55" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <text x="480" y="258" text-anchor="middle" fill="#fcd34d" font-weight="600">1.2 检查是否有锁等待</text>
+    <text x="480" y="274" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10">pg_locks JOIN</text>
+    <text x="480" y="288" text-anchor="middle" fill="#64748b" font-family="'SF Mono','Fira Code',monospace" font-size="10">pg_stat_activity</text>
+
+    <rect x="640" y="238" width="280" height="55" rx="5" fill="#3a2e1a" filter="url(#sh)"/>
+    <text x="780" y="258" text-anchor="middle" fill="#fcd34d" font-weight="600">1.3 检查当前执行的 SQL</text>
+    <text x="780" y="274" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10">pg_stat_activity</text>
+    <text x="780" y="288" text-anchor="middle" fill="#64748b" font-family="'SF Mono','Fira Code',monospace" font-size="10">WHERE state='active'</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="297" x2="480" y2="323" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 3: 定位根因 ==================== -->
+  <rect x="30" y="327" width="900" height="30" rx="6" fill="url(#s3)" filter="url(#sh)"/>
+  <text x="480" y="347" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Step 2：定位根因</text>
+
+  <g font-size="12">
+    <rect x="40" y="363" width="440" height="70" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <text x="60" y="383" fill="#93c5fd" font-weight="600">发现1：</text>
+    <text x="120" y="383" fill="#e2e8f0">大量连接处于 'active' 状态，执行同一条 SQL</text>
+    <text x="60" y="403" fill="#93c5fd" font-weight="600">发现2：</text>
+    <text x="120" y="403" fill="#e2e8f0" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">SELECT * FROM orders WHERE user_id=1001</text>
+    <text x="60" y="423" fill="#93c5fd" font-weight="600">发现3：</text>
+    <text x="120" y="423" fill="#e2e8f0">执行计划显示 Seq Scan（全表扫描）</text>
+
+    <rect x="500" y="363" width="420" height="70" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <text x="520" y="383" fill="#93c5fd" font-weight="600">发现4：</text>
+    <text x="580" y="383" fill="#e2e8f0">pg_stat_user_tables 显示</text>
+    <text x="520" y="403" fill="#e2e8f0" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">idx_scan = 0</text>
+    <text x="520" y="423" fill="#f87171" font-weight="600">结论：idx_orders_user_id 索引被误删！</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="437" x2="480" y2="463" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 4: 验证假设 ==================== -->
+  <rect x="30" y="467" width="900" height="30" rx="6" fill="url(#s3)" filter="url(#sh)"/>
+  <text x="480" y="487" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Step 3：验证假设</text>
+
+  <g font-size="12">
+    <rect x="40" y="503" width="440" height="55" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <text x="60" y="523" fill="#93c5fd" font-weight="600">3.1 查看执行计划</text>
+    <text x="60" y="541" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">EXPLAIN ANALYZE SELECT * FROM orders ...</text>
+    <text x="60" y="555" fill="#f87171" font-size="10.5">输出：Seq Scan on orders (cost=0.00..25000.00)</text>
+
+    <rect x="500" y="503" width="420" height="55" rx="5" fill="#1e3a5f" filter="url(#sh)"/>
+    <text x="520" y="523" fill="#93c5fd" font-weight="600">3.2 检查索引是否存在</text>
+    <text x="520" y="541" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="10.5">SELECT indexname FROM pg_indexes</text>
+    <text x="520" y="555" fill="#f87171" font-size="10.5">发现：idx_orders_user_id 不存在！</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="562" x2="480" y2="588" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 5: 紧急修复 ==================== -->
+  <rect x="30" y="592" width="900" height="30" rx="6" fill="url(#s4)" filter="url(#sh)"/>
+  <text x="480" y="612" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Step 4：紧急修复</text>
+
+  <g font-size="11.5">
+    <rect x="40" y="628" width="220" height="65" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="150" y="647" text-anchor="middle" fill="#6ee7b7" font-weight="600">4.1 重建索引</text>
+    <text x="150" y="663" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">CREATE INDEX CONCURRENTLY</text>
+    <text x="150" y="679" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">idx_orders_user_id</text>
+    <text x="150" y="691" text-anchor="middle" fill="#34d399" font-size="9.5">CONCURRENTLY 不锁表</text>
+
+    <rect x="270" y="628" width="220" height="65" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="380" y="647" text-anchor="middle" fill="#6ee7b7" font-weight="600">4.2 创建覆盖索引</text>
+    <text x="380" y="663" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">idx_orders_uid_created</text>
+    <text x="380" y="679" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">(user_id, created_at DESC)</text>
+    <text x="380" y="691" text-anchor="middle" fill="#34d399" font-size="9.5">INCLUDE (order_no, total_amount)</text>
+
+    <rect x="500" y="628" width="220" height="65" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="610" y="647" text-anchor="middle" fill="#6ee7b7" font-weight="600">4.3 验证执行计划</text>
+    <text x="610" y="663" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">EXPLAIN ANALYZE</text>
+    <text x="610" y="679" text-anchor="middle" fill="#34d399" font-size="9.5">预期：Index Scan using</text>
+    <text x="610" y="691" text-anchor="middle" fill="#34d399" font-size="9.5">idx_orders_uid_created</text>
+
+    <rect x="730" y="628" width="190" height="65" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="825" y="647" text-anchor="middle" fill="#6ee7b7" font-weight="600">4.4 清理积压连接</text>
+    <text x="825" y="663" text-anchor="middle" fill="#94a3b8" font-family="'SF Mono','Fira Code',monospace" font-size="9.5">pg_terminate_backend</text>
+    <text x="825" y="679" text-anchor="middle" fill="#94a3b8" font-size="9.5">WHERE duration &gt; 30s</text>
+    <text x="825" y="691" text-anchor="middle" fill="#34d399" font-size="9.5">清理超时查询</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="697" x2="480" y2="723" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 6: 验证恢复 ==================== -->
+  <rect x="30" y="727" width="900" height="30" rx="6" fill="url(#s4)" filter="url(#sh)"/>
+  <text x="480" y="747" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">Step 5：验证恢复</text>
+
+  <g font-size="12">
+    <rect x="40" y="763" width="220" height="45" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="150" y="783" text-anchor="middle" fill="#6ee7b7" font-weight="600">CPU 恢复</text>
+    <text x="150" y="800" text-anchor="middle" fill="#34d399">95% → 35%</text>
+
+    <rect x="270" y="763" width="220" height="45" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="380" y="783" text-anchor="middle" fill="#6ee7b7" font-weight="600">连接数恢复</text>
+    <text x="380" y="800" text-anchor="middle" fill="#34d399">180 → 50</text>
+
+    <rect x="500" y="763" width="220" height="45" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="610" y="783" text-anchor="middle" fill="#6ee7b7" font-weight="600">P99 恢复</text>
+    <text x="610" y="800" text-anchor="middle" fill="#34d399">5s → 200ms</text>
+
+    <rect x="730" y="763" width="190" height="45" rx="5" fill="#1a3a2e" filter="url(#sh)"/>
+    <text x="825" y="783" text-anchor="middle" fill="#6ee7b7" font-weight="600">应用接口</text>
+    <text x="825" y="800" text-anchor="middle" fill="#34d399">恢复正常</text>
+  </g>
+
+  <!-- Arrow -->
+  <line x1="480" y1="812" x2="480" y2="838" stroke="#64748b" stroke-width="2" marker-end="url(#arr)"/>
+
+  <!-- ==================== Step 7: 复盘与优化 ==================== -->
+  <rect x="30" y="842" width="900" height="30" rx="6" fill="url(#s5)" filter="url(#sh)"/>
+  <text x="480" y="862" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">三、复盘与优化</text>
+
+  <g font-size="12">
+    <!-- Root cause -->
+    <rect x="40" y="878" width="900" height="35" rx="5" fill="#2e1065" filter="url(#sh)"/>
+    <text x="60" y="900" fill="#d8b4fe" font-weight="700">根因：</text>
+    <text x="110" y="900" fill="#e2e8f0">索引被误删，导致全表扫描，大量查询积压</text>
+
+    <!-- Prevention -->
+    <rect x="40" y="918" width="440" height="55" rx="5" fill="#2e1065" filter="url(#sh)"/>
+    <text x="60" y="938" fill="#d8b4fe" font-weight="700">预防措施：</text>
+    <text x="60" y="956" fill="#94a3b8">• 开启 DDL 审计日志 log_statement = 'ddl'</text>
+    <text x="60" y="970" fill="#94a3b8">• 索引变更走变更流程，禁止直接操作生产库</text>
+
+    <rect x="500" y="918" width="440" height="55" rx="5" fill="#2e1065" filter="url(#sh)"/>
+    <text x="520" y="938" fill="#d8b4fe" font-weight="700">应急流程优化：</text>
+    <text x="520" y="956" fill="#94a3b8">• 建立索引故障 SOP：发现→确认→重建→验证</text>
+    <text x="520" y="970" fill="#94a3b8">• 配置自动告警：seq_scan 异常增长时通知</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="480" y="1005" text-anchor="middle" fill="#334155" font-size="9">PostgreSQL 故障演练 · L10-L12 DBA 级 · 索引故障应急实战</text>
+</svg>

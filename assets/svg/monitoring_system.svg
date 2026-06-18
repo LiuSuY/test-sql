@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1280" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0f172a"/>
+      <stop offset="100%" stop-color="#1e293b"/>
+    </linearGradient>
+    <linearGradient id="hdr" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="100%" stop-color="#8b5cf6"/>
+    </linearGradient>
+    <linearGradient id="perf" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="avail" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#10b981"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+    <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+  </defs>
+
+  <!-- Background -->
+  <rect width="960" height="1280" rx="12" fill="url(#bg)"/>
+
+  <!-- Title -->
+  <text x="480" y="38" text-anchor="middle" fill="#e2e8f0" font-size="22" font-weight="700">数据库监控体系：性能 + 可用性 + 容量</text>
+  <line x1="280" y1="50" x2="680" y2="50" stroke="url(#hdr)" stroke-width="2"/>
+
+  <!-- ==================== 性能维度 ==================== -->
+  <rect x="30" y="65" width="900" height="30" rx="6" fill="url(#perf)" filter="url(#sh)"/>
+  <text x="480" y="85" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">一、性能维度</text>
+
+  <rect x="30" y="100" width="900" height="28" rx="4" fill="#1e3a5f"/>
+  <text x="200" y="119" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">指标</text>
+  <text x="560" y="119" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">告警阈值</text>
+  <text x="820" y="119" text-anchor="middle" fill="#93c5fd" font-size="12" font-weight="600">采集频率</text>
+
+  <g font-size="12">
+    <rect x="30" y="130" width="900" height="24" rx="3" fill="#172554"/>
+    <text x="200" y="146" text-anchor="middle" fill="#e2e8f0">QPS</text>
+    <text x="560" y="146" text-anchor="middle" fill="#fbbf24">&gt; 80% 峰值容量</text>
+    <text x="820" y="146" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="156" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="172" text-anchor="middle" fill="#e2e8f0">平均查询响应时间</text>
+    <text x="560" y="172" text-anchor="middle" fill="#fbbf24">&gt; 500ms</text>
+    <text x="820" y="172" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="182" width="900" height="24" rx="3" fill="#172554"/>
+    <text x="200" y="198" text-anchor="middle" fill="#e2e8f0">P99 查询响应时间</text>
+    <text x="560" y="198" text-anchor="middle" fill="#f87171">&gt; 3s</text>
+    <text x="820" y="198" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="208" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="224" text-anchor="middle" fill="#e2e8f0">慢查询数量（&gt;1s）</text>
+    <text x="560" y="224" text-anchor="middle" fill="#fbbf24">&gt; 10/min</text>
+    <text x="820" y="224" text-anchor="middle" fill="#94a3b8">1min</text>
+
+    <rect x="30" y="234" width="900" height="24" rx="3" fill="#172554"/>
+    <text x="200" y="250" text-anchor="middle" fill="#e2e8f0">缓存命中率</text>
+    <text x="560" y="250" text-anchor="middle" fill="#f87171">&lt; 99%</text>
+    <text x="820" y="250" text-anchor="middle" fill="#94a3b8">30s</text>
+
+    <rect x="30" y="260" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="276" text-anchor="middle" fill="#e2e8f0">锁等待数量</text>
+    <text x="560" y="276" text-anchor="middle" fill="#fbbf24">&gt; 5</text>
+    <text x="820" y="276" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="286" width="900" height="24" rx="3" fill="#172554"/>
+    <text x="200" y="302" text-anchor="middle" fill="#e2e8f0">死锁次数</text>
+    <text x="560" y="302" text-anchor="middle" fill="#f87171">&gt; 0</text>
+    <text x="820" y="302" text-anchor="middle" fill="#94a3b8">1min</text>
+
+    <rect x="30" y="312" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="328" text-anchor="middle" fill="#e2e8f0">事务回滚率</text>
+    <text x="560" y="328" text-anchor="middle" fill="#fbbf24">&gt; 1%</text>
+    <text x="820" y="328" text-anchor="middle" fill="#94a3b8">1min</text>
+
+    <rect x="30" y="338" width="900" height="24" rx="3" fill="#172554"/>
+    <text x="200" y="354" text-anchor="middle" fill="#e2e8f0">复制延迟</text>
+    <text x="560" y="354" text-anchor="middle" fill="#fbbf24">&gt; 5s</text>
+    <text x="820" y="354" text-anchor="middle" fill="#94a3b8">10s</text>
+  </g>
+
+  <!-- ==================== 可用性维度 ==================== -->
+  <rect x="30" y="415" width="900" height="30" rx="6" fill="url(#avail)" filter="url(#sh)"/>
+  <text x="480" y="435" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">二、可用性维度</text>
+
+  <rect x="30" y="450" width="900" height="28" rx="4" fill="#1a3a2e"/>
+  <text x="200" y="469" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">指标</text>
+  <text x="560" y="469" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">告警阈值</text>
+  <text x="820" y="469" text-anchor="middle" fill="#6ee7b7" font-size="12" font-weight="600">采集频率</text>
+
+  <g font-size="12">
+    <rect x="30" y="480" width="900" height="24" rx="3" fill="#14532d"/>
+    <text x="200" y="496" text-anchor="middle" fill="#e2e8f0">数据库存活</text>
+    <text x="560" y="496" text-anchor="middle" fill="#f87171" font-family="'SF Mono','Fira Code',monospace">pg_up == 0</text>
+    <text x="820" y="496" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="506" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="522" text-anchor="middle" fill="#e2e8f0">主库角色</text>
+    <text x="560" y="522" text-anchor="middle" fill="#f87171">非 primary</text>
+    <text x="820" y="522" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="532" width="900" height="24" rx="3" fill="#14532d"/>
+    <text x="200" y="548" text-anchor="middle" fill="#e2e8f0">连接数使用率</text>
+    <text x="560" y="548" text-anchor="middle" fill="#fbbf24">&gt; 80%</text>
+    <text x="820" y="548" text-anchor="middle" fill="#94a3b8">30s</text>
+
+    <rect x="30" y="558" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="574" text-anchor="middle" fill="#e2e8f0">连接数使用率</text>
+    <text x="560" y="574" text-anchor="middle" fill="#f87171">&gt; 95% (P0)</text>
+    <text x="820" y="574" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="584" width="900" height="24" rx="3" fill="#14532d"/>
+    <text x="200" y="600" text-anchor="middle" fill="#e2e8f0">WAL 归档失败</text>
+    <text x="560" y="600" text-anchor="middle" fill="#f87171" font-family="'SF Mono','Fira Code',monospace">failed_count &gt; 0</text>
+    <text x="820" y="600" text-anchor="middle" fill="#94a3b8">1min</text>
+
+    <rect x="30" y="610" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="626" text-anchor="middle" fill="#e2e8f0">备份状态</text>
+    <text x="560" y="626" text-anchor="middle" fill="#fbbf24">最近24h无备份</text>
+    <text x="820" y="626" text-anchor="middle" fill="#94a3b8">1h</text>
+
+    <rect x="30" y="636" width="900" height="24" rx="3" fill="#14532d"/>
+    <text x="200" y="652" text-anchor="middle" fill="#e2e8f0">Patroni 集群健康</text>
+    <text x="560" y="652" text-anchor="middle" fill="#fbbf24">成员数 &lt; 预期</text>
+    <text x="820" y="652" text-anchor="middle" fill="#94a3b8">10s</text>
+
+    <rect x="30" y="662" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="678" text-anchor="middle" fill="#e2e8f0">PgBouncer 连接池使用率</text>
+    <text x="560" y="678" text-anchor="middle" fill="#f87171">&gt; 90%</text>
+    <text x="820" y="678" text-anchor="middle" fill="#94a3b8">30s</text>
+  </g>
+
+  <!-- ==================== 容量维度 ==================== -->
+  <rect x="30" y="720" width="900" height="30" rx="6" fill="url(#cap)" filter="url(#sh)"/>
+  <text x="480" y="740" text-anchor="middle" fill="#fff" font-size="14" font-weight="700">三、容量维度</text>
+
+  <rect x="30" y="755" width="900" height="28" rx="4" fill="#3a2e1a"/>
+  <text x="200" y="774" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="600">指标</text>
+  <text x="560" y="774" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="600">告警阈值</text>
+  <text x="820" y="774" text-anchor="middle" fill="#fcd34d" font-size="12" font-weight="600">采集频率</text>
+
+  <g font-size="12">
+    <rect x="30" y="785" width="900" height="24" rx="3" fill="#3a2e1a"/>
+    <text x="200" y="801" text-anchor="middle" fill="#e2e8f0">磁盘使用率</text>
+    <text x="560" y="801" text-anchor="middle" fill="#fbbf24">&gt; 80%</text>
+    <text x="820" y="801" text-anchor="middle" fill="#94a3b8">5min</text>
+
+    <rect x="30" y="811" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="827" text-anchor="middle" fill="#e2e8f0">磁盘使用率</text>
+    <text x="560" y="827" text-anchor="middle" fill="#f87171">&gt; 90% (P1)</text>
+    <text x="820" y="827" text-anchor="middle" fill="#94a3b8">1min</text>
+
+    <rect x="30" y="837" width="900" height="24" rx="3" fill="#3a2e1a"/>
+    <text x="200" y="853" text-anchor="middle" fill="#e2e8f0">表空间使用率</text>
+    <text x="560" y="853" text-anchor="middle" fill="#fbbf24">&gt; 80%</text>
+    <text x="820" y="853" text-anchor="middle" fill="#94a3b8">5min</text>
+
+    <rect x="30" y="863" width="900" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="879" text-anchor="middle" fill="#e2e8f0">数据增长率</text>
+    <text x="560" y="879" text-anchor="middle" fill="#fbbf24">偏离预测 &gt; 50%</text>
+    <text x="820" y="879" text-anchor="middle" fill="#94a3b8">1d</text>
+
+    <rect x="30" y="889" width="900" height="24" rx="3" fill="#3a2e1a"/>
+    <text x="200" y="905" text-anchor="middle" fill="#e2e8f0">WAL 积压量</text>
+    <text x="560" y="905" text-anchor="middle" fill="#f87171">&gt; 10GB</text>
+    <text x="820" y="905" text-anchor="middle" fill="#94a3b8">5min</text>
+
+    <rect x="30" y="915" width="435" height="24" rx="3" fill="#1e293b"/>
+    <text x="200" y="931" text-anchor="middle" fill="#e2e8f0">最大表 TOP10</text>
+    <text x="400" y="931" text-anchor="middle" fill="#fbbf24">单表 &gt; 100GB</text>
+    <text x="445" y="931" text-anchor="middle" fill="#94a3b8">1h</text>
+
+    <rect x="475" y="915" width="455" height="24" rx="3" fill="#3a2e1a"/>
+    <text x="620" y="931" text-anchor="middle" fill="#e2e8f0">连接数趋势</text>
+    <text x="820" y="931" text-anchor="middle" fill="#fbbf24">周环比增长 &gt; 20%</text>
+    <text x="900" y="931" text-anchor="middle" fill="#94a3b8">1d</text>
+  </g>
+
+  <!-- Footer -->
+  <text x="480" y="965" text-anchor="middle" fill="#475569" font-size="10">PostgreSQL 分级学习实战 · 监控体系 · 3 维度 · 22 指标 · 告警阈值 + 采集频率</text>
+</svg>

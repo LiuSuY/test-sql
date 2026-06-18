@@ -1,0 +1,426 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1500" font-family="'SF Pro Display','PingFang SC','Microsoft YaHei',sans-serif">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="0.3" y2="1">
+      <stop offset="0%" stop-color="#0a0e1a"/>
+      <stop offset="100%" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="titleGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#6366f1"/>
+      <stop offset="50%" stop-color="#8b5cf6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="phase1g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#22c55e"/>
+      <stop offset="100%" stop-color="#16a34a"/>
+    </linearGradient>
+    <linearGradient id="phase2g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#2563eb"/>
+    </linearGradient>
+    <linearGradient id="phase3g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f59e0b"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="phase4g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ef4444"/>
+      <stop offset="100%" stop-color="#dc2626"/>
+    </linearGradient>
+    <linearGradient id="coreGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7c3aed"/>
+      <stop offset="100%" stop-color="#6d28d9"/>
+    </linearGradient>
+    <linearGradient id="flowGrad" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="100%" stop-color="#0891b2"/>
+    </linearGradient>
+    <linearGradient id="engineGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1e1b4b"/>
+      <stop offset="100%" stop-color="#0f0b2e"/>
+    </linearGradient>
+    <filter id="glow">
+      <feGaussianBlur stdDeviation="6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="sh">
+      <feDropShadow dx="0" dy="3" stdDeviation="5" flood-color="#000" flood-opacity="0.35"/>
+    </filter>
+    <filter id="shSm">
+      <feDropShadow dx="0" dy="1" stdDeviation="2" flood-color="#000" flood-opacity="0.25"/>
+    </filter>
+    <marker id="arrow" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#475569"/>
+    </marker>
+    <marker id="arrowCyan" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#22d3ee"/>
+    </marker>
+    <marker id="arrowPurple" markerWidth="10" markerHeight="7" refX="10" refY="3.5" orient="auto">
+      <polygon points="0 0, 10 3.5, 0 7" fill="#a78bfa"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="1200" height="1500" fill="url(#bg)"/>
+  <!-- Subtle grid -->
+  <g stroke="#1e293b" stroke-width="0.5" opacity="0.3">
+    <line x1="0" y1="0" x2="0" y2="1230"/><line x1="60" y1="0" x2="60" y2="1230"/>
+    <line x1="120" y1="0" x2="120" y2="1230"/><line x1="180" y1="0" x2="180" y2="1230"/>
+    <line x1="240" y1="0" x2="240" y2="1230"/><line x1="300" y1="0" x2="300" y2="1230"/>
+    <line x1="360" y1="0" x2="360" y2="1230"/><line x1="420" y1="0" x2="420" y2="1230"/>
+    <line x1="480" y1="0" x2="480" y2="1230"/><line x1="540" y1="0" x2="540" y2="1230"/>
+    <line x1="600" y1="0" x2="600" y2="1230"/><line x1="660" y1="0" x2="660" y2="1230"/>
+    <line x1="720" y1="0" x2="720" y2="1230"/><line x1="780" y1="0" x2="780" y2="1230"/>
+    <line x1="840" y1="0" x2="840" y2="1230"/><line x1="900" y1="0" x2="900" y2="1230"/>
+    <line x1="960" y1="0" x2="960" y2="1230"/><line x1="1020" y1="0" x2="1020" y2="1230"/>
+    <line x1="1080" y1="0" x2="1080" y2="1230"/><line x1="1140" y1="0" x2="1140" y2="1230"/>
+    <line x1="1200" y1="0" x2="1200" y2="1230"/>
+  </g>
+
+  <!-- ==================== TITLE ==================== -->
+  <text x="600" y="42" text-anchor="middle" fill="url(#titleGrad)" font-size="26" font-weight="800" letter-spacing="2">PostgreSQL 分级学习系统 · 核心架构</text>
+  <text x="600" y="64" text-anchor="middle" fill="#64748b" font-size="13">Principle → Example → Practice · 12 Levels · 48 Weeks · 108 Exercises</text>
+  <line x1="350" y1="74" x2="850" y2="74" stroke="url(#titleGrad)" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- ==================== CORE ENGINE (Center) ==================== -->
+  <rect x="390" y="90" width="420" height="200" rx="16" fill="url(#engineGrad)" stroke="#7c3aed" stroke-width="1.5" filter="url(#sh)"/>
+  <!-- Glow ring -->
+  <rect x="394" y="94" width="412" height="192" rx="14" fill="none" stroke="#7c3aed" stroke-width="0.5" opacity="0.3"/>
+
+  <text x="600" y="122" text-anchor="middle" fill="#c4b5fd" font-size="11" font-weight="600" letter-spacing="3">CORE ENGINE</text>
+  <text x="600" y="148" text-anchor="middle" fill="#e2e8f0" font-size="18" font-weight="700">分级学习引擎</text>
+
+  <!-- Three pillars inside -->
+  <g transform="translate(410, 162)">
+    <!-- Principle -->
+    <rect width="120" height="55" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+    <text x="60" y="22" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="700">原理</text>
+    <text x="60" y="38" text-anchor="middle" fill="#93c5fd" font-size="9">Principle</text>
+    <text x="60" y="50" text-anchor="middle" fill="#64748b" font-size="8">概念 · 机制 · 规则</text>
+
+    <!-- Arrow 1 -->
+    <line x1="125" y1="27" x2="140" y2="27" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <!-- Example -->
+    <rect x="148" width="120" height="55" rx="8" fill="#1a3a2e" stroke="#10b981" stroke-width="1"/>
+    <text x="208" y="22" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">示例</text>
+    <text x="208" y="38" text-anchor="middle" fill="#6ee7b7" font-size="9">Example</text>
+    <text x="208" y="50" text-anchor="middle" fill="#64748b" font-size="8">SQL · 配置 · 架构</text>
+
+    <!-- Arrow 2 -->
+    <line x1="273" y1="27" x2="288" y2="27" stroke="#22d3ee" stroke-width="1.5" marker-end="url(#arrowCyan)"/>
+
+    <!-- Practice -->
+    <rect x="296" width="120" height="55" rx="8" fill="#3a2e1a" stroke="#f59e0b" stroke-width="1"/>
+    <text x="356" y="22" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">练习</text>
+    <text x="356" y="38" text-anchor="middle" fill="#fcd34d" font-size="9">Practice</text>
+    <text x="356" y="50" text-anchor="middle" fill="#64748b" font-size="8">场景 · 诊断 · 设计</text>
+  </g>
+
+  <!-- Feedback loop arrow -->
+  <path d="M 810 190 Q 840 190 840 160 Q 840 130 810 130 L 810 130" fill="none" stroke="#a78bfa" stroke-width="1.5" stroke-dasharray="4,3" marker-end="url(#arrowPurple)"/>
+  <text x="870" y="155" fill="#a78bfa" font-size="9" font-weight="600">反馈</text>
+  <text x="870" y="168" fill="#7c3aed" font-size="8">错题本</text>
+
+  <!-- ==================== 4 PHASES (Left side) ==================== -->
+  <text x="185" y="108" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" letter-spacing="2">学习阶段</text>
+
+  <!-- Phase 1: 入门级 -->
+  <rect x="30" y="120" width="310" height="80" rx="10" fill="#052e16" stroke="#22c55e" stroke-width="1" filter="url(#shSm)" opacity="0.95"/>
+  <rect x="30" y="120" width="6" height="80" rx="3" fill="url(#phase1g)"/>
+  <text x="52" y="143" fill="#4ade80" font-size="14" font-weight="700">Phase 1 · 入门级</text>
+  <text x="52" y="160" fill="#86efac" font-size="10">L1 单表CRUD → L2 关联聚合 → L3 多表综合</text>
+  <text x="52" y="176" fill="#64748b" font-size="9">4 周 · 28 题 · 目标：初级开发 / 数据运营</text>
+  <rect x="280" y="130" width="50" height="20" rx="10" fill="#22c55e" opacity="0.2"/>
+  <text x="305" y="144" text-anchor="middle" fill="#4ade80" font-size="9" font-weight="600">1 月</text>
+
+  <!-- Phase 2: 精通级 -->
+  <rect x="30" y="220" width="310" height="80" rx="10" fill="#172554" stroke="#3b82f6" stroke-width="1" filter="url(#shSm)" opacity="0.95"/>
+  <rect x="30" y="220" width="6" height="80" rx="3" fill="url(#phase2g)"/>
+  <text x="52" y="243" fill="#60a5fa" font-size="14" font-weight="700">Phase 2 · 精通级</text>
+  <text x="52" y="260" fill="#93c5fd" font-size="10">L4 窗口函数 → L5 库表设计/事务 → L6 编程对象</text>
+  <text x="52" y="276" fill="#64748b" font-size="9">8 周 · 26 题 · 目标：中级开发 / 数据分析</text>
+  <rect x="280" y="230" width="50" height="20" rx="10" fill="#3b82f6" opacity="0.2"/>
+  <text x="305" y="244" text-anchor="middle" fill="#60a5fa" font-size="9" font-weight="600">3 月</text>
+
+  <!-- Phase 3: Master级 -->
+  <rect x="30" y="320" width="310" height="80" rx="10" fill="#3a2e1a" stroke="#f59e0b" stroke-width="1" filter="url(#shSm)" opacity="0.95"/>
+  <rect x="30" y="320" width="6" height="80" rx="3" fill="url(#phase3g)"/>
+  <text x="52" y="343" fill="#fbbf24" font-size="14" font-weight="700">Phase 3 · Master 级</text>
+  <text x="52" y="360" fill="#fcd34d" font-size="10">L7 索引优化 → L8 并发锁 → L9 分库分表</text>
+  <text x="52" y="376" fill="#64748b" font-size="9">12 周 · 27 题 · 目标：高级开发 / DB架构师</text>
+  <rect x="280" y="330" width="50" height="20" rx="10" fill="#f59e0b" opacity="0.2"/>
+  <text x="305" y="344" text-anchor="middle" fill="#fbbf24" font-size="9" font-weight="600">6 月</text>
+
+  <!-- Phase 4: DBA级 -->
+  <rect x="30" y="420" width="310" height="80" rx="10" fill="#3a1a1a" stroke="#ef4444" stroke-width="1" filter="url(#shSm)" opacity="0.95"/>
+  <rect x="30" y="420" width="6" height="80" rx="3" fill="url(#phase4g)"/>
+  <text x="52" y="443" fill="#f87171" font-size="14" font-weight="700">Phase 4 · DBA 级</text>
+  <text x="52" y="460" fill="#fca5a5" font-size="10">L10 运维备份 → L11 高可用 → L12 调优诊断</text>
+  <text x="52" y="476" fill="#64748b" font-size="9">24 周 · 27 题 · 目标：中高级 DBA</text>
+  <rect x="280" y="430" width="50" height="20" rx="10" fill="#ef4444" opacity="0.2"/>
+  <text x="305" y="444" text-anchor="middle" fill="#f87171" font-size="9" font-weight="600">12 月</text>
+
+  <!-- Phase connecting arrows -->
+  <line x1="185" y1="202" x2="185" y2="218" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="185" y1="302" x2="185" y2="318" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+  <line x1="185" y1="402" x2="185" y2="418" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+  <!-- ==================== KNOWLEDGE DOMAINS (Right side) ==================== -->
+  <text x="1015" y="108" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" letter-spacing="2">知识域</text>
+
+  <g transform="translate(860, 120)">
+    <rect width="310" height="42" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="0.5" filter="url(#shSm)"/>
+    <rect width="5" height="42" rx="2" fill="#3b82f6"/>
+    <text x="20" y="18" fill="#60a5fa" font-size="11" font-weight="700">SQL 查询</text>
+    <text x="20" y="33" fill="#94a3b8" font-size="9">CRUD · JOIN · 窗口函数 · CTE · 聚合</text>
+    <text x="290" y="26" text-anchor="end" fill="#3b82f6" font-size="9" font-weight="600">L1-L4</text>
+  </g>
+  <g transform="translate(860, 170)">
+    <rect width="310" height="42" rx="8" fill="#1a3a2e" stroke="#10b981" stroke-width="0.5" filter="url(#shSm)"/>
+    <rect width="5" height="42" rx="2" fill="#10b981"/>
+    <text x="20" y="18" fill="#34d399" font-size="11" font-weight="700">数据库设计</text>
+    <text x="20" y="33" fill="#94a3b8" font-size="9">范式 · 约束 · 分区 · 分库分表 · 读写分离</text>
+    <text x="290" y="26" text-anchor="end" fill="#10b981" font-size="9" font-weight="600">L5-L9</text>
+  </g>
+  <g transform="translate(860, 220)">
+    <rect width="310" height="42" rx="8" fill="#3a2e1a" stroke="#f59e0b" stroke-width="0.5" filter="url(#shSm)"/>
+    <rect width="5" height="42" rx="2" fill="#f59e0b"/>
+    <text x="20" y="18" fill="#fbbf24" font-size="11" font-weight="700">事务与并发</text>
+    <text x="20" y="33" fill="#94a3b8" font-size="9">ACID · MVCC · 隔离级别 · 锁 · 死锁 · 秒杀</text>
+    <text x="290" y="26" text-anchor="end" fill="#f59e0b" font-size="9" font-weight="600">L5,L8</text>
+  </g>
+  <g transform="translate(860, 270)">
+    <rect width="310" height="42" rx="8" fill="#2e1065" stroke="#8b5cf6" stroke-width="0.5" filter="url(#shSm)"/>
+    <rect width="5" height="42" rx="2" fill="#8b5cf6"/>
+    <text x="20" y="18" fill="#a78bfa" font-size="11" font-weight="700">索引与优化</text>
+    <text x="20" y="33" fill="#94a3b8" font-size="9">B-tree · 复合索引 · 覆盖索引 · EXPLAIN · 慢SQL</text>
+    <text x="290" y="26" text-anchor="end" fill="#8b5cf6" font-size="9" font-weight="600">L7,L12</text>
+  </g>
+  <g transform="translate(860, 320)">
+    <rect width="310" height="42" rx="8" fill="#3a1a1a" stroke="#ef4444" stroke-width="0.5" filter="url(#shSm)"/>
+    <rect width="5" height="42" rx="2" fill="#ef4444"/>
+    <text x="20" y="18" fill="#f87171" font-size="11" font-weight="700">运维与高可用</text>
+    <text x="20" y="33" fill="#94a3b8" font-size="9">备份恢复 · Patroni · HAProxy · PgBouncer · 监控</text>
+    <text x="290" y="26" text-anchor="end" fill="#ef4444" font-size="9" font-weight="600">L10-L12</text>
+  </g>
+
+  <!-- ==================== TEACHING FLOW (Bottom center) ==================== -->
+  <text x="420" y="488" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" letter-spacing="2">教学流程</text>
+
+  <!-- Flow: 学习目标 → 原理讲解 → 代码示例 → 动手练习 → 验收评估 -->
+  <g transform="translate(30, 505)">
+    <!-- Step 1 -->
+    <rect width="130" height="60" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1" filter="url(#shSm)"/>
+    <text x="65" y="22" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="700">1. 学习目标</text>
+    <text x="65" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">本级别要掌握什么</text>
+    <text x="65" y="52" text-anchor="middle" fill="#64748b" font-size="8">能力可量化</text>
+
+    <line x1="135" y1="30" x2="148" y2="30" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Step 2 -->
+    <rect x="156" width="130" height="60" rx="8" fill="#1a3a2e" stroke="#10b981" stroke-width="1" filter="url(#shSm)"/>
+    <text x="221" y="22" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">2. 原理讲解</text>
+    <text x="221" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">机制 · 规则 · 原理</text>
+    <text x="221" y="52" text-anchor="middle" fill="#64748b" font-size="8">知其然知其所以然</text>
+
+    <line x1="291" y1="30" x2="304" y2="30" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Step 3 -->
+    <rect x="312" width="130" height="60" rx="8" fill="#3a2e1a" stroke="#f59e0b" stroke-width="1" filter="url(#shSm)"/>
+    <text x="377" y="22" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">3. 代码示例</text>
+    <text x="377" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">SQL · 配置 · 脚本</text>
+    <text x="377" y="52" text-anchor="middle" fill="#64748b" font-size="8">生产级参考答案</text>
+
+    <line x1="447" y1="30" x2="460" y2="30" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Step 4 -->
+    <rect x="468" width="130" height="60" rx="8" fill="#2e1065" stroke="#8b5cf6" stroke-width="1" filter="url(#shSm)"/>
+    <text x="533" y="22" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="700">4. 动手练习</text>
+    <text x="533" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">场景驱动 · 8-10题</text>
+    <text x="533" y="52" text-anchor="middle" fill="#64748b" font-size="8">业务真实需求</text>
+
+    <line x1="603" y1="30" x2="616" y2="30" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Step 5 -->
+    <rect x="624" width="130" height="60" rx="8" fill="#3a1a1a" stroke="#ef4444" stroke-width="1" filter="url(#shSm)"/>
+    <text x="689" y="22" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">5. 验收评估</text>
+    <text x="689" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">90% 正确率</text>
+    <text x="689" y="52" text-anchor="middle" fill="#64748b" font-size="8">错题本 · 复盘</text>
+  </g>
+  <!-- ==================== SCENARIO: E-COMMERCE DOMAIN ==================== -->
+  <text x="600" y="700" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" letter-spacing="2">贯穿场景：电商数据库</text>
+
+  <!-- Table evolution chain -->
+  <g transform="translate(60, 715)">
+    <!-- users -->
+    <rect width="110" height="65" rx="8" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1" filter="url(#shSm)"/>
+    <text x="55" y="20" text-anchor="middle" fill="#60a5fa" font-size="10" font-weight="700">users</text>
+    <text x="55" y="34" text-anchor="middle" fill="#94a3b8" font-size="8">用户表</text>
+    <text x="55" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">L1 引入</text>
+    <rect x="30" y="52" width="50" height="10" rx="5" fill="#22c55e" opacity="0.3"/>
+    <text x="55" y="60" text-anchor="middle" fill="#4ade80" font-size="7">基础</text>
+
+    <line x1="115" y1="32" x2="135" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- orders -->
+    <rect x="143" width="110" height="65" rx="8" fill="#1a3a2e" stroke="#10b981" stroke-width="1" filter="url(#shSm)"/>
+    <text x="198" y="20" text-anchor="middle" fill="#34d399" font-size="10" font-weight="700">orders</text>
+    <text x="198" y="34" text-anchor="middle" fill="#94a3b8" font-size="8">订单表</text>
+    <text x="198" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">L2 引入</text>
+    <rect x="173" y="52" width="50" height="10" rx="5" fill="#3b82f6" opacity="0.3"/>
+    <text x="198" y="60" text-anchor="middle" fill="#60a5fa" font-size="7">关联</text>
+
+    <line x1="258" y1="32" x2="278" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- products + order_items -->
+    <rect x="286" width="130" height="65" rx="8" fill="#3a2e1a" stroke="#f59e0b" stroke-width="1" filter="url(#shSm)"/>
+    <text x="351" y="20" text-anchor="middle" fill="#fbbf24" font-size="10" font-weight="700">products</text>
+    <text x="351" y="34" text-anchor="middle" fill="#fcd34d" font-size="10" font-weight="700">order_items</text>
+    <text x="351" y="48" text-anchor="middle" fill="#64748b" font-size="7.5">L3 引入</text>
+    <rect x="316" y="52" width="70" height="10" rx="5" fill="#f59e0b" opacity="0.3"/>
+    <text x="351" y="60" text-anchor="middle" fill="#fbbf24" font-size="7">多表</text>
+
+    <line x1="421" y1="32" x2="441" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- category / address / review -->
+    <rect x="449" width="150" height="65" rx="8" fill="#2e1065" stroke="#8b5cf6" stroke-width="1" filter="url(#shSm)"/>
+    <text x="524" y="17" text-anchor="middle" fill="#a78bfa" font-size="9" font-weight="700">product_category</text>
+    <text x="524" y="30" text-anchor="middle" fill="#c4b5fd" font-size="9" font-weight="700">user_address</text>
+    <text x="524" y="43" text-anchor="middle" fill="#ddd6fe" font-size="9" font-weight="700">product_review</text>
+    <text x="524" y="56" text-anchor="middle" fill="#64748b" font-size="7.5">L5 引入</text>
+
+    <line x1="604" y1="32" x2="624" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Architecture level -->
+    <rect x="632" width="170" height="65" rx="8" fill="#3a1a1a" stroke="#ef4444" stroke-width="1" filter="url(#shSm)"/>
+    <text x="717" y="17" text-anchor="middle" fill="#f87171" font-size="9" font-weight="700">分区 · 分片 · 归档</text>
+    <text x="717" y="30" text-anchor="middle" fill="#fca5a5" font-size="9" font-weight="700">读写分离 · 高可用</text>
+    <text x="717" y="43" text-anchor="middle" fill="#fecaca" font-size="9" font-weight="700">监控 · 备份 · 容量</text>
+    <text x="717" y="56" text-anchor="middle" fill="#64748b" font-size="7.5">L7-L12 架构演进</text>
+
+    <line x1="807" y1="32" x2="827" y2="32" stroke="#475569" stroke-width="1.5" marker-end="url(#arrow)"/>
+
+    <!-- Final state -->
+    <rect x="835" width="130" height="65" rx="8" fill="#0f172a" stroke="#6366f1" stroke-width="1.5" filter="url(#shSm)"/>
+    <text x="900" y="20" text-anchor="middle" fill="#818cf8" font-size="10" font-weight="700">生产级架构</text>
+    <text x="900" y="36" text-anchor="middle" fill="#a5b4fc" font-size="9">99.99% 可用</text>
+    <text x="900" y="50" text-anchor="middle" fill="#64748b" font-size="8">2亿+ 数据量</text>
+    <text x="900" y="62" text-anchor="middle" fill="#475569" font-size="7">全链路 DBA</text>
+  </g>
+
+  <!-- ==================== WEEKLY RHYTHM ==================== -->
+  <text x="600" y="860" text-anchor="middle" fill="#94a3b8" font-size="12" font-weight="600" letter-spacing="2">每周节奏</text>
+
+  <g transform="translate(100, 880)">
+    <rect width="140" height="50" rx="8" fill="#1e3a5f" filter="url(#shSm)"/>
+    <text x="70" y="22" text-anchor="middle" fill="#60a5fa" font-size="11" font-weight="700">周一~周三</text>
+    <text x="70" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">学习新概念</text>
+
+    <rect x="160" width="140" height="50" rx="8" fill="#1a3a2e" filter="url(#shSm)"/>
+    <text x="230" y="22" text-anchor="middle" fill="#34d399" font-size="11" font-weight="700">周四~周五</text>
+    <text x="230" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">练习实战</text>
+
+    <rect x="320" width="140" height="50" rx="8" fill="#3a2e1a" filter="url(#shSm)"/>
+    <text x="390" y="22" text-anchor="middle" fill="#fbbf24" font-size="11" font-weight="700">周六</text>
+    <text x="390" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">综合项目</text>
+
+    <rect x="480" width="140" height="50" rx="8" fill="#2e1065" filter="url(#shSm)"/>
+    <text x="550" y="22" text-anchor="middle" fill="#a78bfa" font-size="11" font-weight="700">周日</text>
+    <text x="550" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">复习 · 错题本</text>
+
+    <rect x="640" width="200" height="50" rx="8" fill="#3a1a1a" filter="url(#shSm)"/>
+    <text x="740" y="22" text-anchor="middle" fill="#f87171" font-size="11" font-weight="700">阶段验收</text>
+    <text x="740" y="38" text-anchor="middle" fill="#94a3b8" font-size="9">90% 正确 → 下一级</text>
+  </g>
+
+  <!-- ==================== PROGRAM CORE FUNCTIONS ==================== -->
+  <text x="600" y="970" text-anchor="middle" fill="#e2e8f0" font-size="16" font-weight="700">程序核心功能模块</text>
+  <line x1="420" y1="980" x2="780" y2="980" stroke="url(#titleGrad)" stroke-width="1.5" opacity="0.5"/>
+
+  <!-- 6 Core modules in 2 rows of 3 -->
+  <g transform="translate(40, 1000)">
+    <!-- Module 1: 分级内容管理 -->
+    <rect width="360" height="120" rx="10" fill="#0f172a" stroke="#3b82f6" stroke-width="1" filter="url(#sh)"/>
+    <rect width="360" height="4" rx="2" fill="url(#phase2g)"/>
+    <circle cx="30" cy="30" r="16" fill="#1e3a5f" stroke="#3b82f6" stroke-width="1"/>
+    <text x="30" y="35" text-anchor="middle" fill="#60a5fa" font-size="12" font-weight="800">1</text>
+    <text x="58" y="35" fill="#60a5fa" font-size="14" font-weight="700">分级内容管理</text>
+    <text x="20" y="58" fill="#94a3b8" font-size="10">• 12 级学习内容（原理 + 示例 + 练习）</text>
+    <text x="20" y="74" fill="#94a3b8" font-size="10">• 108 道场景驱动练习题，按难度递增</text>
+    <text x="20" y="90" fill="#94a3b8" font-size="10">• 电商域表结构随级别演进（DDL 自动生成）</text>
+    <text x="20" y="106" fill="#94a3b8" font-size="10">• 参考答案：SQL / Shell / YAML / 配置文件</text>
+
+    <!-- Module 2: 学习进度追踪 -->
+    <rect x="380" width="360" height="120" rx="10" fill="#0f172a" stroke="#10b981" stroke-width="1" filter="url(#sh)"/>
+    <rect x="380" width="360" height="4" rx="2" fill="url(#phase1g)"/>
+    <circle cx="410" cy="30" r="16" fill="#1a3a2e" stroke="#10b981" stroke-width="1"/>
+    <text x="410" y="35" text-anchor="middle" fill="#34d399" font-size="12" font-weight="800">2</text>
+    <text x="438" y="35" fill="#34d399" font-size="14" font-weight="700">学习进度追踪</text>
+    <text x="400" y="58" fill="#94a3b8" font-size="10">• 当前级别 / 题目完成率 / 正确率</text>
+    <text x="400" y="74" fill="#94a3b8" font-size="10">• 48 周日历排期，每日任务自动分配</text>
+    <text x="400" y="90" fill="#94a3b8" font-size="10">• 阶段验收门禁：90% 正确率才能升级</text>
+    <text x="400" y="106" fill="#94a3b8" font-size="10">• 学习时长统计与节奏建议</text>
+
+    <!-- Module 3: 错题本与复盘 -->
+    <rect x="760" width="360" height="120" rx="10" fill="#0f172a" stroke="#f59e0b" stroke-width="1" filter="url(#sh)"/>
+    <rect x="760" width="360" height="4" rx="2" fill="url(#phase3g)"/>
+    <circle cx="790" cy="30" r="16" fill="#3a2e1a" stroke="#f59e0b" stroke-width="1"/>
+    <text x="790" y="35" text-anchor="middle" fill="#fbbf24" font-size="12" font-weight="800">3</text>
+    <text x="818" y="35" fill="#fbbf24" font-size="14" font-weight="700">错题本与复盘</text>
+    <text x="780" y="58" fill="#94a3b8" font-size="10">• 错题自动归档，标注错误类型</text>
+    <text x="780" y="74" fill="#94a3b8" font-size="10">• 周日错题重做 + 知识点关联</text>
+    <text x="780" y="90" fill="#94a3b8" font-size="10">• 薄弱点识别：哪些知识域需加强</text>
+    <text x="780" y="106" fill="#94a3b8" font-size="10">• 阶段间衔接练习自动推荐</text>
+  </g>
+
+  <g transform="translate(40, 1150)">
+    <!-- Module 4: 实验环境管理 -->
+    <rect width="360" height="120" rx="10" fill="#0f172a" stroke="#8b5cf6" stroke-width="1" filter="url(#sh)"/>
+    <rect width="360" height="4" rx="2" fill="url(#coreGrad)"/>
+    <circle cx="30" cy="30" r="16" fill="#2e1065" stroke="#8b5cf6" stroke-width="1"/>
+    <text x="30" y="35" text-anchor="middle" fill="#a78bfa" font-size="12" font-weight="800">4</text>
+    <text x="58" y="35" fill="#a78bfa" font-size="14" font-weight="700">实验环境管理</text>
+    <text x="20" y="58" fill="#94a3b8" font-size="10">• Docker 一键启动 PG 实例</text>
+    <text x="20" y="74" fill="#94a3b8" font-size="10">• 按级别自动初始化表结构和数据</text>
+    <text x="20" y="90" fill="#94a3b8" font-size="10">• SQL 执行沙箱：安全练习不误操作</text>
+    <text x="20" y="106" fill="#94a3b8" font-size="10">• Patroni/HAProxy/PgBouncer 模拟环境</text>
+
+    <!-- Module 5: SQL 执行与评判 -->
+    <rect x="380" width="360" height="120" rx="10" fill="#0f172a" stroke="#ef4444" stroke-width="1" filter="url(#sh)"/>
+    <rect x="380" width="360" height="4" rx="2" fill="url(#phase4g)"/>
+    <circle cx="410" cy="30" r="16" fill="#3a1a1a" stroke="#ef4444" stroke-width="1"/>
+    <text x="410" y="35" text-anchor="middle" fill="#f87171" font-size="12" font-weight="800">5</text>
+    <text x="438" y="35" fill="#f87171" font-size="14" font-weight="700">SQL 执行与评判</text>
+    <text x="400" y="58" fill="#94a3b8" font-size="10">• 在线 SQL 编辑器 + 语法高亮</text>
+    <text x="400" y="74" fill="#94a3b8" font-size="10">• 结果集对比：用户答案 vs 参考答案</text>
+    <text x="400" y="90" fill="#94a3b8" font-size="10">• EXPLAIN ANALYZE 可视化解读</text>
+    <text x="400" y="106" fill="#94a3b8" font-size="10">• 多解法对比：性能 / 可读性 / 安全性</text>
+
+    <!-- Module 6: 可视化与报告 -->
+    <rect x="760" width="360" height="120" rx="10" fill="#0f172a" stroke="#06b6d4" stroke-width="1" filter="url(#sh)"/>
+    <rect x="760" width="360" height="4" rx="2" fill="url(#flowGrad)"/>
+    <circle cx="790" cy="30" r="16" fill="#083344" stroke="#06b6d4" stroke-width="1"/>
+    <text x="790" y="35" text-anchor="middle" fill="#22d3ee" font-size="12" font-weight="800">6</text>
+    <text x="818" y="35" fill="#22d3ee" font-size="14" font-weight="700">可视化与报告</text>
+    <text x="780" y="58" fill="#94a3b8" font-size="10">• 学习路径图：当前进度 + 下一目标</text>
+    <text x="780" y="74" fill="#94a3b8" font-size="10">• 知识雷达图：6 大域能力分布</text>
+    <text x="780" y="90" fill="#94a3b8" font-size="10">• 架构图 / 执行计划 / 监控面板 SVG</text>
+    <text x="780" y="106" fill="#94a3b8" font-size="10">• 周报 / 月报：学习效率与建议</text>
+  </g>
+
+  <!-- ==================== DATA FLOW ARROWS between modules ==================== -->
+  <!-- Row 1 connections -->
+  <g opacity="0.4">
+    <line x1="405" y1="1060" x2="415" y2="1060" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="785" y1="1060" x2="795" y2="1060" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <!-- Row 2 connections -->
+    <line x1="405" y1="1195" x2="415" y2="1195" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <line x1="785" y1="1195" x2="795" y2="1195" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <!-- Cross-row connections -->
+    <path d="M 220 1125 L 220 1145" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <path d="M 600 1125 L 600 1145" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+    <path d="M 980 1125 L 980 1145" stroke="#475569" stroke-width="1" stroke-dasharray="3,2"/>
+  </g>
+
+  <!-- Footer -->
+  <text x="600" y="1290" text-anchor="middle" fill="#334155" font-size="10">PostgreSQL 分级学习系统 · 12 Levels · 48 Weeks · 108 Exercises · E-Commerce Domain</text>
+</svg>
