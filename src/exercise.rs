@@ -17,6 +17,7 @@ pub enum ValidateType {
 
 /// 单道练习
 #[derive(Debug, Clone)]
+/// 单道练习
 pub struct Exercise {
     pub id: u8,
     pub question: String,
@@ -24,8 +25,9 @@ pub struct Exercise {
     pub answer_sql: String,
     pub validate_type: ValidateType,
     pub example_sql: Option<String>,
+    /// 答案解释：说明为什么这样写 SQL
+    pub explanation: String,
 }
-
 /// 单个级别
 #[derive(Debug, Clone)]
 pub struct Level {

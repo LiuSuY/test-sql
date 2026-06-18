@@ -183,6 +183,115 @@ pub fn fail(exercise_id: u8, error: Option<&str>) {
     println!("  {} 修改 SQL 后重新输入，或输入 :hint 查看提示", "💡".dimmed());
 }
 
+/// 渲染数据库表结构
+pub fn show_table_structure() {
+    println!("\n{}", "▎数据库表结构".cyan().bold());
+    println!("{}", "═".repeat(70).dimmed());
+
+    struct TableDef {
+        name: &'static str,
+        desc: &'static str,
+        columns: Vec<(&'static str, &'static str, &'static str)>,
+    }
+
+    let tables = vec![
+        TableDef {
+            name: "users",
+            desc: "用户主表",
+            columns: vec![
+                ("id",         "bigint",       "PRIMARY KEY (自增)"),
+                ("email",      "varchar(255)", "NOT NULL"),
+                ("api_key",    "varchar(64)",  ""),
+                ("created_at", "timestamptz",  "DEFAULT CURRENT_TIMESTAMP"),
+            ],
+        },
+        TableDef {
+            name: "users_info",
+            desc: "用户扩展表",
+            columns: vec![
+                ("id",          "bigint",      "PRIMARY KEY → users(id)"),
+                ("nickname",    "varchar(64)", ""),
+                ("gender",      "smallint",    "DEFAULT 0 (0=未知,1=男,2=女)"),
+                ("phone",       "varchar(20)", ""),
+                ("points",      "int",         "DEFAULT 0"),
+                ("is_deleted",  "smallint",    "DEFAULT 0 (0=正常,1=已删除)"),
+                ("create_time", "timestamptz", "DEFAULT CURRENT_TIMESTAMP"),
+                ("update_time", "timestamptz", "DEFAULT CURRENT_TIMESTAMP"),
+            ],
+        },
+        TableDef {
+            name: "orders",
+            desc: "订单表",
+            columns: vec![
+                ("id",           "bigint",       "PRIMARY KEY (自增)"),
+                ("user_id",      "bigint",       "NOT NULL → users(id)"),
+                ("order_no",     "varchar(32)",  "UNIQUE NOT NULL"),
+                ("total_amount", "numeric(10,2)","NOT NULL DEFAULT 0"),
+                ("order_status", "smallint",     "NOT NULL DEFAULT 1 (1=待付款,2=已付款,3=已发货,4=已完成,5=已取消)"),
+                ("create_time",  "timestamptz",  "DEFAULT CURRENT_TIMESTAMP"),
+                ("update_time",  "timestamptz",  "DEFAULT CURRENT_TIMESTAMP"),
+                ("is_deleted",   "smallint",     "DEFAULT 0"),
+            ],
+        },
+        TableDef {
+            name: "products",
+            desc: "商品表",
+            columns: vec![
+                ("id",           "bigint",       "PRIMARY KEY (自增)"),
+                ("product_name", "varchar(100)", "NOT NULL"),
+                ("category_id",  "bigint",       ""),
+                ("price",        "numeric(10,2)","NOT NULL"),
+                ("stock",        "int",          "NOT NULL DEFAULT 0"),
+                ("create_time",  "timestamptz",  "DEFAULT CURRENT_TIMESTAMP"),
+                ("is_deleted",   "smallint",     "DEFAULT 0"),
+            ],
+        },
+        TableDef {
+            name: "order_items",
+            desc: "订单明细表",
+            columns: vec![
+                ("id",         "bigint",       "PRIMARY KEY (自增)"),
+                ("order_id",   "bigint",       "NOT NULL → orders(id)"),
+                ("product_id", "bigint",       "NOT NULL → products(id)"),
+                ("quantity",   "int",          "NOT NULL DEFAULT 1"),
+                ("unit_price", "numeric(10,2)","NOT NULL"),
+                ("subtotal",   "numeric(10,2)","NOT NULL"),
+            ],
+        },
+    ];
+
+    for table in &tables {
+        println!(
+            "  {} {}.{}",
+            "┌".green(),
+            table.name.green().bold(),
+            format!("({})", table.desc).dimmed()
+        );
+        let last = table.columns.len() - 1;
+        for (i, (col, typ, constraint)) in table.columns.iter().enumerate() {
+            let prefix = if i == last { "└" } else { "├" };
+            if constraint.is_empty() {
+                println!(
+                    "  {} {} {}",
+                    prefix.green(),
+                    col.white().bold(),
+                    typ.cyan()
+                );
+            } else {
+                println!(
+                    "  {} {} {} {}",
+                    prefix.green(),
+                    col.white().bold(),
+                    typ.cyan(),
+                    constraint.dimmed()
+                );
+            }
+        }
+        println!();
+    }
+    println!("{}", "═".repeat(70).dimmed());
+}
+
 /// 渲染参考答案
 pub fn answer(exercise: &Exercise) {
     println!("\n{}", "▎参考答案".yellow().bold());
@@ -191,6 +300,16 @@ pub fn answer(exercise: &Exercise) {
         println!("  {}", line.green());
     }
     println!("{}", "─".repeat(50).dimmed());
+
+    // 答案解释
+    if !exercise.explanation.is_empty() {
+        println!("\n{}", "▎答案解释".purple().bold());
+        println!("{}", "─".repeat(50).dimmed());
+        for line in exercise.explanation.lines() {
+            println!("  {}", line.blue());
+        }
+        println!("{}", "─".repeat(50).dimmed());
+    }
 }
 
 /// 渲染级别完成报告

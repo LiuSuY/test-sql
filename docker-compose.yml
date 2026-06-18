@@ -1,0 +1,29 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: pg-learn
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: postgres
+      # 时区设为东八区，与种子数据中的 +08 时间戳一致
+      TZ: Asia/Shanghai
+      PGTZ: Asia/Shanghai
+    volumes:
+      # 建表 + 种子数据脚本，容器首次启动时自动执行
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-init.sql:ro
+      # 持久化数据卷
+      - pg-learn-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 10s
+
+volumes:
+  pg-learn-data:
+    driver: local

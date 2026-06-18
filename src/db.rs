@@ -17,8 +17,9 @@ pub async fn execute_sql(pool: &PgPool, sql: &str) -> Result<u64> {
     Ok(result.rows_affected())
 }
 
-/// 执行 SQL 查询，返回结果集的 JSON 表示
+/// 执行 SQL 查询，返回结果集的文本表格表示
 pub async fn query_to_string(pool: &PgPool, sql: &str) -> Result<String> {
+    // 先执行原始 SQL 获取列信息
     let rows = sqlx::query(sql).fetch_all(pool).await?;
     if rows.is_empty() {
         return Ok("(空结果集)".to_string());
@@ -35,18 +36,88 @@ pub async fn query_to_string(pool: &PgPool, sql: &str) -> Result<String> {
     output.push_str(&format!("{}\n", header.join(" | ")));
     output.push_str(&format!("{}\n", "-".repeat(header.join(" | ").len())));
 
-    // 数据行
+    // 数据行：逐列尝试多种 Rust 类型来读取值
     for row in &rows {
         let mut values = Vec::new();
-        for col in &col_names {
-            let val: Option<String> = row.try_get(col).unwrap_or(None);
-            values.push(val.unwrap_or_else(|| "NULL".to_string()));
+        for (idx, col) in col_names.iter().enumerate() {
+            let val = get_column_value(row, col, idx);
+            values.push(val);
         }
         output.push_str(&format!("{}\n", values.join(" | ")));
     }
 
     output.push_str(&format!("({} 行)\n", rows.len()));
     Ok(output)
+}
+
+/// 从行中提取列值，按类型优先级尝试读取
+fn get_column_value(row: &sqlx::postgres::PgRow, col: &str, idx: usize) -> String {
+    // 按常见 PostgreSQL 类型优先级尝试
+    // 1. String (varchar, text 等)
+    if let Some(v) = row.try_get::<Option<String>, _>(col).ok().flatten() {
+        return v;
+    }
+    // 2. i64 (bigint, int8)
+    if let Some(v) = row.try_get::<Option<i64>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 3. i32 (integer, int4)
+    if let Some(v) = row.try_get::<Option<i32>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 4. i16 (smallint, int2)
+    if let Some(v) = row.try_get::<Option<i16>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 5. f64 (double precision, float8)
+    if let Some(v) = row.try_get::<Option<f64>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 6. f32 (real, float4)
+    if let Some(v) = row.try_get::<Option<f32>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 7. rust_decimal::Decimal (numeric, decimal)
+    if let Some(v) = row.try_get::<Option<rust_decimal::Decimal>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 8. bool
+    if let Some(v) = row.try_get::<Option<bool>, _>(col).ok().flatten() {
+        return v.to_string();
+    }
+    // 9. chrono::NaiveDateTime (timestamp without time zone)
+    if let Some(v) = row
+        .try_get::<Option<chrono::NaiveDateTime>, _>(col)
+        .ok()
+        .flatten()
+    {
+        return v.to_string();
+    }
+    // 10. chrono::DateTime<chrono::Utc> (timestamp with time zone)
+    if let Some(v) = row
+        .try_get::<Option<chrono::DateTime<chrono::FixedOffset>>, _>(col)
+        .ok()
+        .flatten()
+    {
+        return v.to_string();
+    }
+    // 11. chrono::NaiveDate (date)
+    if let Some(v) = row
+        .try_get::<Option<chrono::NaiveDate>, _>(col)
+        .ok()
+        .flatten()
+    {
+        return v.to_string();
+    }
+    // 12. 兜底：按序号位置尝试获取原始文本
+    if let Some(v) = row
+        .try_get::<Option<String>, _>(idx)
+        .ok()
+        .flatten()
+    {
+        return v;
+    }
+    "NULL".to_string()
 }
 
 /// 初始化入门级所需的表结构（L1-L3）

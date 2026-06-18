@@ -1,0 +1,12 @@
+{
+  "level_id": 1,
+  "completed": [
+    1,
+    2
+  ],
+  "failed": [],
+  "attempts": {
+    "2": 1,
+    "1": 2
+  }
+}

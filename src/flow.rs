@@ -29,6 +29,9 @@ pub async fn run_level(pool: &PgPool, level_id: u8) -> Result<()> {
     // 等待用户确认
     prompt_continue("按 Enter 开始练习...");
 
+    // 展示表结构，方便练习时查看字段名
+    render::show_table_structure();
+
     // ③④ 遍历练习
     let total = lvl.exercises.len();
     for exercise in &lvl.exercises {
