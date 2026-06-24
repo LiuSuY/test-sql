@@ -1,0 +1,136 @@
+name: "测试添加与答案校验报告"
+description: "为项目添加测试用例，并使用参考答案进行100%通过率校验，生成详细报告"
+
+agents_dir: "agency-agents-zh"
+
+llm:
+  provider: claude-code
+  max_tokens: 4096
+  timeout: 300000
+  retry: 2
+
+concurrency: 3
+
+steps:
+  - id: test_design
+    role: "testing/testing-api-tester"
+    name: "测试设计师"
+    emoji: "🧪"
+    task: |
+      作为 API 测试专家，请为以下项目设计全面的测试用例：
+
+      项目背景：需要添加新的测试用例，并确保这些测试能通过参考答案的100%校验。
+
+      请完成以下任务：
+      1. 分析现有代码结构和业务逻辑
+      2. 设计覆盖核心功能的测试用例列表，包括：
+         - 单元测试：针对关键函数和模块
+         - 集成测试：验证模块间交互
+         - 边界条件测试：异常输入和极限情况
+      3. 为每个测试用例指定：
+         - 测试名称
+         - 输入数据
+         - 预期输出
+         - 测试类型
+      4. 确保测试用例能够被参考答案完全覆盖
+
+      输出格式：JSON 数组，每个元素包含 test_name, test_type, input_data, expected_output, priority 字段。
+      输出变量：test_cases_json
+    output: test_cases_json
+
+  - id: answer_analysis
+    role: "testing/testing-test-results-analyzer"
+    name: "答案分析师"
+    emoji: "📊"
+    task: |
+      作为测试结果分析专家，请分析参考答案的结构和覆盖范围：
+
+      任务：
+      1. 解析参考答案，识别其中的关键断言点和验证逻辑
+      2. 建立参考答案的覆盖矩阵，标注每个答案对应的知识点/功能点
+      3. 分析参考答案的完整性，确定是否存在未覆盖的边缘情况
+      4. 评估当前测试用例与参考答案的匹配度
+      5. 识别可能影响100%通过率的潜在风险点
+
+      输出格式：结构化分析报告，包含 answer_coverage_matrix, risk_assessment, gap_analysis 三个部分。
+      输出变量: answer_analysis_report
+    output: answer_analysis_report
+
+  - id: test_implementation
+    role: "testing/testing-evidence-collector"
+    name: "测试实现师"
+    emoji: "✅"
+    task: |
+      作为证据收集测试专家，请根据测试设计实现具体的测试代码：
+
+      基于测试设计师提供的测试用例，实现完整的测试代码：
+
+      1. 为每个测试用例编写可执行的测试代码
+      2. 确保测试代码包含适当的断言和日志输出
+      3. 添加测试覆盖率注解，说明每个测试覆盖的功能点
+      4. 实现测试数据准备和清理逻辑
+      5. 确保测试代码符合项目现有的测试规范和风格
+
+      要求：
+      - 测试代码必须能够独立运行
+      - 每个测试都要有清晰的描述和预期结果
+      - 包含必要的错误处理和边界条件检查
+
+      输出格式：按测试类型分类的代码块，每个测试包含完整的实现代码和覆盖率说明。
+      输出变量：implemented_tests_code
+    output: implemented_tests_code
+
+  - id: validation_check
+    role: "testing/testing-reality-checker"
+    name: "现实检验员"
+    emoji: "🎯"
+    task: |
+      作为现实检验专家，请对测试结果进行严格的100%通过率验证：
+
+      任务：
+      1. 模拟执行所有实现的测试用例
+      2. 将测试结果与参考答案进行逐项比对
+      3. 计算实际通过率，识别任何不匹配的测试用例
+      4. 对于未通过的测试，分析根本原因（测试设计问题、参考答案偏差、实现错误等）
+      5. 生成详细的匹配度报告，包括：
+         - 总测试数
+         - 通过测试数
+         - 失败测试数
+         - 通过率百分比
+         - 失败原因分析
+
+      输出格式：JSON 对象，包含 total_tests, passed_tests, failed_tests, pass_rate, failure_details 字段。
+      输出变量：validation_result
+    output: validation_result
+
+  - id: final_report
+    role: "support/support-executive-summary-generator"
+    name: "报告总结师"
+    emoji: "📝"
+    depends_on:
+      - test_design
+      - answer_analysis
+      - test_implementation
+      - validation_check
+    task: |
+      作为高管摘要专家，请整合所有信息生成最终的测试校验报告：
+
+      基于以下步骤的输出，生成一份完整的测试校验报告：
+
+      1. {{test_cases_json}} - 测试用例设计
+      2. {{answer_analysis_report}} - 参考答案分析
+      3. {{implemented_tests_code}} - 测试实现代码
+      4. {{validation_result}} - 验证结果
+
+      报告必须包含：
+      - 执行摘要：测试结果概览和100%通过率结论
+      - 测试覆盖详情：每个测试用例的状态和覆盖范围
+      - 参考答案匹配度：与参考答案的详细对比分析
+      - 通过率统计：精确的通过率和失败分析
+      - 改进建议：针对未通过测试的具体修复方案
+      - 最终结论：是否达到100%通过校验的目标
+
+      输出格式：结构化的 Markdown 报告，包含所有必要的数据和图表描述。
+      
+      ⚠️ 只输出最终成品本身：不要开场白、不要复盘或说明、不要向用户提问、不要建议任何命令或后续动作。
+    output: final_test_report

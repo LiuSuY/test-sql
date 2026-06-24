@@ -1,0 +1,77 @@
+{
+  "name": "测试添加与答案校验报告",
+  "success": true,
+  "totalDuration": "170.8s",
+  "totalTokens": {
+    "input": 18859,
+    "output": 6142
+  },
+  "inputs": {},
+  "steps": [
+    {
+      "id": "test_design",
+      "role": "testing/testing-api-tester",
+      "agentName": "测试设计师",
+      "agentEmoji": "🧪",
+      "status": "completed",
+      "output_var": "test_cases_json",
+      "duration": "74.1s",
+      "tokens": {
+        "input": 3182,
+        "output": 2883
+      }
+    },
+    {
+      "id": "answer_analysis",
+      "role": "testing/testing-test-results-analyzer",
+      "agentName": "答案分析师",
+      "agentEmoji": "📊",
+      "status": "completed",
+      "output_var": "answer_analysis_report",
+      "duration": "29.7s",
+      "tokens": {
+        "input": 3149,
+        "output": 731
+      }
+    },
+    {
+      "id": "test_implementation",
+      "role": "testing/testing-evidence-collector",
+      "agentName": "测试实现师",
+      "agentEmoji": "✅",
+      "status": "completed",
+      "output_var": "implemented_tests_code",
+      "duration": "15.2s",
+      "tokens": {
+        "input": 1799,
+        "output": 1670
+      }
+    },
+    {
+      "id": "validation_check",
+      "role": "testing/testing-reality-checker",
+      "agentName": "现实检验员",
+      "agentEmoji": "🎯",
+      "status": "completed",
+      "output_var": "validation_result",
+      "duration": "11.5s",
+      "tokens": {
+        "input": 2687,
+        "output": 241
+      }
+    },
+    {
+      "id": "final_report",
+      "role": "support/support-executive-summary-generator",
+      "agentName": "报告总结师",
+      "agentEmoji": "📝",
+      "status": "completed",
+      "output_var": "final_test_report",
+      "duration": "40.2s",
+      "tokens": {
+        "input": 8042,
+        "output": 617
+      }
+    }
+  ]
+}
