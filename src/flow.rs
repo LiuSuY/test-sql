@@ -59,58 +59,123 @@ pub async fn run_level(pool: &PgPool, level_id: u8) -> Result<()> {
 
             let input = read_sql_input()?;
 
-            match input.trim() {
-                ":hint" => {
+            let trimmed = input.trim();
+            // 优先匹配命令（即使末尾带 ; 也优先当命令处理）
+            let cmd = trimmed.trim_end_matches(';').trim();
+            match cmd {
+                ":h" | ":hint" => {
                     println!("{} {}", "💡".dimmed(), exercise.hint.cyan());
                     continue;
                 }
-                ":answer" => {
+                ":t" | ":title" => {
+                    render::exercise_question(exercise, lvl.exercises.len());
+                    continue;
+                }
+                ":u" | ":reset" => {
+                    // 清屏并重新展示表结构和当前题目
+                    print!("\x1B[2J\x1B[H");
+                    render::show_table_structure();
+                    render::exercise_question(exercise, lvl.exercises.len());
+                    continue;
+                }
+                ":a" | ":answer" => {
                     render::answer(exercise);
                     // 查看答案后标记为已尝试但不算通过
                     prog.record_attempt(exercise.id, false);
                     let _ = progress::save_progress(&prog);
-                    break;
+                    continue;
                 }
-                ":skip" => {
+                ":s" | ":skip" => {
                     println!("  {} Q{} 已跳过", "⏭️".dimmed(), exercise.id);
                     prog.record_attempt(exercise.id, false);
                     let _ = progress::save_progress(&prog);
                     break;
                 }
-                ":quit" => {
+                ":q" | ":quit" => {
                     let _ = progress::save_progress(&prog);
                     println!("\n{} 进度已保存，下次继续！", "👋".dimmed());
                     return Ok(());
                 }
+                _ => {}
+            }
+
+            // SQL 语句处理
+            match trimmed {
                 sql if sql.ends_with(';') => {
                     let sql = &sql[..sql.len() - 1].trim();
                     if sql.is_empty() {
                         continue;
                     }
 
-                    // 执行用户 SQL
-                    match crate::db::query_to_string(pool, sql).await {
-                        Ok(result) => {
-                            render::query_result(&result);
+                    // 判断是写操作还是查询
+                    let sql_upper = sql.trim_start().to_uppercase();
+                    let is_write = sql_upper.starts_with("INSERT")
+                        || sql_upper.starts_with("UPDATE")
+                        || sql_upper.starts_with("DELETE")
+                        || sql_upper.starts_with("CREATE")
+                        || sql_upper.starts_with("ALTER")
+                        || sql_upper.starts_with("DROP")
+                        || sql_upper.starts_with("TRUNCATE");
 
-                            // 验证结果
-                            match validate_exercise(pool, exercise, sql).await {
-                                Ok(true) => {
-                                    render::pass(exercise.id);
-                                    prog.record_attempt(exercise.id, true);
-                                    let _ = progress::save_progress(&prog);
-                                    break;
+                    if is_write {
+                        // 写操作：用 execute 执行
+                        match crate::db::execute_sql(pool, sql).await {
+                            Ok(affected) => {
+                                render::write_result(affected);
+
+                                // 写操作成功后，自动查询受影响的表展示数据
+                                if let Some(table) = extract_table_name(sql) {
+                                    let verify_sql = format!("SELECT * FROM {} LIMIT 20", table);
+                                    if let Ok(result) = crate::db::query_to_string(pool, &verify_sql).await {
+                                        render::query_result(&result);
+                                    }
                                 }
-                                Ok(false) => {
-                                    render::fail(exercise.id, None);
-                                }
-                                Err(e) => {
-                                    render::fail(exercise.id, Some(&e.to_string()));
+
+                                // 验证结果（传入首次执行的影响行数）
+                                match validate_exercise(pool, exercise, sql, Some(affected)).await {
+                                    Ok(true) => {
+                                        render::pass(exercise.id);
+                                        prog.record_attempt(exercise.id, true);
+                                        let _ = progress::save_progress(&prog);
+                                        break;
+                                    }
+                                    Ok(false) => {
+                                        render::fail(exercise.id, None);
+                                    }
+                                    Err(e) => {
+                                        render::fail(exercise.id, Some(&e.to_string()));
+                                    }
                                 }
                             }
+                            Err(e) => {
+                                render::fail(exercise.id, Some(&format!("SQL 执行错误: {}", e)));
+                            }
                         }
-                        Err(e) => {
-                            render::fail(exercise.id, Some(&format!("SQL 执行错误: {}", e)));
+                    } else {
+                        // 查询操作：用 fetch_all 执行
+                        match crate::db::query_to_string(pool, sql).await {
+                            Ok(result) => {
+                                render::query_result(&result);
+
+                                // 验证结果（查询操作无影响行数）
+                                match validate_exercise(pool, exercise, sql, None).await {
+                                    Ok(true) => {
+                                        render::pass(exercise.id);
+                                        prog.record_attempt(exercise.id, true);
+                                        let _ = progress::save_progress(&prog);
+                                        break;
+                                    }
+                                    Ok(false) => {
+                                        render::fail(exercise.id, None);
+                                    }
+                                    Err(e) => {
+                                        render::fail(exercise.id, Some(&e.to_string()));
+                                    }
+                                }
+                            }
+                            Err(e) => {
+                                render::fail(exercise.id, Some(&format!("SQL 执行错误: {}", e)));
+                            }
                         }
                     }
                 }
@@ -190,6 +255,25 @@ fn read_sql_input() -> Result<String> {
     let mut input = String::new();
     io::stdin().read_line(&mut input)?;
     Ok(input.trim_end().to_string())
+}
+
+/// 从 INSERT/UPDATE/DELETE 语句中提取表名
+fn extract_table_name(sql: &str) -> Option<String> {
+    let upper = sql.trim_start().to_uppercase();
+    let rest = if upper.starts_with("INSERT INTO") {
+        &sql.trim_start()["INSERT INTO".len()..]
+    } else if upper.starts_with("UPDATE") {
+        &sql.trim_start()["UPDATE".len()..]
+    } else if upper.starts_with("DELETE FROM") {
+        &sql.trim_start()["DELETE FROM".len()..]
+    } else {
+        return None;
+    };
+    // 取第一个非空白的单词作为表名
+    rest.trim_start()
+        .split_whitespace()
+        .next()
+        .map(|s| s.to_string())
 }
 
 /// 等待用户按 Enter 继续

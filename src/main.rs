@@ -1,14 +1,8 @@
-mod config;
-mod db;
-mod exercise;
-mod flow;
-mod level;
-mod progress;
-mod render;
-
 use anyhow::Result;
 use clap::Parser;
 use owo_colors::OwoColorize;
+
+use clap_test::{config, db, flow, level, progress, render};
 
 // ============ CLI ============
 
@@ -20,11 +14,11 @@ struct Cli {
     level: Option<u8>,
 
     /// 初始化数据库（建表 + 种子数据）
-    #[arg(long)]
+    #[arg(short, long)]
     init: bool,
 
     /// 查看学习进度
-    #[arg(long)]
+    #[arg(short, long)]
     progress: bool,
 
     /// 配置文件路径

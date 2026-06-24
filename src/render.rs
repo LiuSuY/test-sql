@@ -138,27 +138,38 @@ pub fn sql_input_prompt() {
         "✏️".dimmed()
     );
     println!(
-        "  {}  {}  {}  {}",
-        ":hint".cyan(),
+        "  {}  {}  {}  {}  {}  {}  {}  {}  {}  {}",
+        ":h".cyan(),
         "查看提示".dimmed(),
-        ":answer".cyan(),
-        "查看答案".dimmed()
+        ":t".cyan(),
+        "查看题目".dimmed(),
+        ":u".cyan(),
+        "清屏重置".dimmed(),
+        ":a".cyan(),
+        "查看答案".dimmed(),
+        ":s".cyan(),
+        "跳过此题".dimmed()
     );
     println!(
-        "  {}  {}  {}  {}",
-        ":skip".cyan(),
-        "跳过此题".dimmed(),
-        ":quit".cyan(),
+        "  {}  {}",
+        ":q".cyan(),
         "退出练习".dimmed()
     );
     print!("\nSQL> ");
 }
 
-/// 渲染执行结果
+/// 渲染查询结果
 pub fn query_result(result: &str) {
     println!("\n{}", "▎执行结果".green().bold());
     println!("{}", "─".repeat(50).dimmed());
     println!("{}", result);
+}
+
+/// 渲染写操作结果
+pub fn write_result(affected: u64) {
+    println!("\n{}", "▎执行结果".green().bold());
+    println!("{}", "─".repeat(50).dimmed());
+    println!("  {} 影响行数: {}", "✅".green(), affected.to_string().green().bold());
 }
 
 /// 渲染验证通过
@@ -180,7 +191,7 @@ pub fn fail(exercise_id: u8, error: Option<&str>) {
     if let Some(e) = error {
         println!("  {} {}", "原因:".dimmed(), e.red());
     }
-    println!("  {} 修改 SQL 后重新输入，或输入 :hint 查看提示", "💡".dimmed());
+    println!("  {} 修改 SQL 后重新输入，或输入 :h 查看提示", "💡".dimmed());
 }
 
 /// 渲染数据库表结构
